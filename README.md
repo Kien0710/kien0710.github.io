@@ -11,7 +11,7 @@ index.html            Khung trang, header, overlay (preloader, curtain, palette�
 assets/css/style.css  Toàn bộ giao diện + chuyển động (design tokens ở đầu file)
 assets/js/data.js     ← THÔNG TIN CỦA BẠN: chỉ cần sửa file này
 assets/js/app.js      Router, hiệu ứng, cursor, command palette, GitHub live, i18n
-assets/cv.pdf         CV giữ chỗ — thay bằng CV thật (giữ nguyên tên file)
+assets/cv.pdf         (tuỳ chọn) CV — đặt file vào đây rồi ghi `cv: 'assets/cv.pdf'` trong data.js
 storyboard.html       Storyboard thiết kế & thông số chuyển động
 ```
 
