@@ -22,6 +22,7 @@ window.PORTFOLIO = {
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
     // File PDF tạo sẵn từ trang #/cv (tiếng Việt / tiếng Anh). Sửa thông tin CV thì nhờ tạo lại 2 file này.
+    photo: 'assets/img/avatar.jpg',     // ảnh chân dung ở trang Giới thiệu (để '' nếu không muốn hiện)
     cvPdf: { vi: 'assets/cv/LeHoTrungKien-CV.pdf', en: 'assets/cv/LeHoTrungKien-CV-EN.pdf' },
     bio: {
       vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu.',
@@ -63,6 +64,7 @@ window.PORTFOLIO = {
   projects: [
     {
       slug: 'aipso',
+      users: { vi: 'Lập trình viên dùng VS Code muốn dựng nhanh một website', en: 'Developers in VS Code who want to scaffold a website quickly' },
       title: 'AIPSO',
       year: 2026,
       type: 'ai',
@@ -97,6 +99,7 @@ window.PORTFOLIO = {
     },
     {
       slug: 'eyewear-api',
+      users: { vi: 'Khách mua kính trên web bán hàng (qua API)', en: 'Shoppers on the eyewear store (through the API)' },
       title: 'Eyewear System API',
       year: 2026,
       type: 'backend',
@@ -130,6 +133,8 @@ window.PORTFOLIO = {
     },
     {
       slug: 'koipond',
+      users: { vi: 'Khách đặt thi công hồ Koi; quản lý và nhân viên công ty', en: 'Customers ordering koi ponds; company managers and staff' },
+      status: { vi: 'Chưa triển khai online, chạy local theo README (LocalDB)', en: 'Not deployed; runs locally per the README (LocalDB)' },
       title: 'KoiPond Management',
       year: 2024,
       type: 'backend',
@@ -172,6 +177,8 @@ window.PORTFOLIO = {
     },
     {
       slug: 'chat-app',
+      users: { vi: 'Người dùng nhắn tin với bạn bè trên web', en: 'People chatting with friends on the web' },
+      status: { vi: 'Chưa triển khai online, chạy local bằng PHP + MySQL', en: 'Not deployed; runs locally with PHP + MySQL' },
       title: 'Chat Application',
       year: 2025,
       type: 'web',
@@ -198,6 +205,7 @@ window.PORTFOLIO = {
     },
     {
       slug: 'android-profile',
+      status: { vi: 'Bài thực hành, chạy trên emulator', en: 'Practice exercise, runs on an emulator' },
       title: 'Android Profile',
       year: 2025,
       type: 'mobile',

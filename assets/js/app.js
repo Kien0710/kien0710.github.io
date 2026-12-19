@@ -49,7 +49,7 @@
       work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
-      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', arch: 'Kiến trúc', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
+      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', arch: 'Kiến trúc', users: 'Người dùng', status: 'Trạng thái', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
       about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', certView: 'Xem chứng chỉ', certId: 'Mã', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
       stack: { title: 'GitHub', gh: 'Tổng quan', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Ngôn ngữ đã dùng trong repo' },
       contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
@@ -67,7 +67,7 @@
       work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
-      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', arch: 'Architecture', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
+      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', arch: 'Architecture', users: 'Used by', status: 'Status', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
       about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', certView: 'View credential', certId: 'ID', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
       stack: { title: 'GitHub', gh: 'Overview', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Languages used in my repos' },
       contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
@@ -287,6 +287,8 @@
       '<div><dt>' + esc(u('kase.role')) + '</dt><dd>' + esc(t(p.role)) + '</dd></div>' +
       '<div><dt>' + esc(u('kase.year')) + '</dt><dd>' + p.year + '</dd></div>' +
       '<div><dt>' + esc(u('kase.duration')) + '</dt><dd>' + esc(t(p.duration)) + '</dd></div>' +
+      (p.users ? '<div><dt>' + esc(u('kase.users')) + '</dt><dd>' + esc(t(p.users)) + '</dd></div>' : '') +
+      (p.status ? '<div><dt>' + esc(u('kase.status')) + '</dt><dd>' + esc(t(p.status)) + '</dd></div>' : '') +
       '<div><dt>' + esc(u('types.' + p.type)) + '</dt><dd>' + esc(p.stack.slice(0, 2).join(' · ')) + '</dd></div>' +
       '</dl>' +
       (links ? '<div class="case-links" data-reveal style="--d:400ms">' + links + '</div>' : '') +
@@ -329,7 +331,7 @@
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('about.title'))]) + '</h1></section>' +
       '<section class="container"><div class="about-intro grid">' +
       '<div class="about-intro__statement"><p class="statement" data-reveal-lines>' + lines(clauses(t(P.statement)).map(esc)) + '</p></div>' +
-      '<div class="about-intro__bio" data-reveal style="--d:200ms"><p>' + esc(t(P.bio)) + '</p>' +
+      '<div class="about-intro__bio" data-reveal style="--d:200ms">' + (P.photo ? '<img class="portrait" src="' + esc(P.photo) + '" alt="' + esc(P.name) + '" width="460" height="460" decoding="async">' : '') + '<p>' + esc(t(P.bio)) + '</p>' +
       (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download data-magnetic>' + esc(u('hero.cv')) + ' ' + arrow('down') + '</a>' : '') + '</div>' +
       '</div></section>' +
       '<section class="section container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.exp'))]) + '</h2><span class="label" data-reveal>' + pad2((D.experience || []).length) + '</span></div>' +

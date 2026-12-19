@@ -22,6 +22,7 @@ const ld = {
   jobTitle: vi(P.role),
   description: vi(P.headline),
   url: SITE,
+  image: P.photo ? SITE + P.photo : undefined,
   email: 'mailto:' + P.email,
   address: { '@type': 'PostalAddress', addressLocality: vi(P.location), addressCountry: 'VN' },
   alumniOf: (D.education || []).map(e => ({ '@type': 'CollegeOrUniversity', name: vi(e.org) })),

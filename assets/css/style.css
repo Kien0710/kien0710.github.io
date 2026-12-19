@@ -555,3 +555,7 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2)
 .arch__role { color: var(--fg-2); font-size: 15px; line-height: 1.4; }
 .arch__detail { color: var(--mute); font-size: 14px; }
 @media (max-width: 700px) { .arch__layer { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Ảnh chân dung trang Giới thiệu */
+.portrait { display: block; width: 168px; height: 168px; object-fit: cover; border-radius: 4px; margin-bottom: 20px; filter: grayscale(.15); }
+@media (max-width: 700px) { .portrait { width: 120px; height: 120px; } }
