@@ -84,7 +84,7 @@ window.PORTFOLIO = {
       },
       results: [
         { value: '8', label: { vi: 'PR đã merge', en: 'merged PRs' } },
-        { value: '4.490', label: { vi: 'dòng code thêm mới', en: 'lines added' } },
+        { value: '4490', label: { vi: 'dòng code thêm mới', en: 'lines added' } },
         { value: '4', label: { vi: 'tính năng, mỗi cái kèm bộ test', en: 'features, each with its own tests' } }
       ],
       learned: {
