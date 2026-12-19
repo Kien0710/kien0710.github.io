@@ -54,6 +54,7 @@ window.PORTFOLIO = {
   githubRepoInfo: {
     'koipond-management': { desc: { vi: 'Quản lý dịch vụ hồ cá Koi — ASP.NET Core 8 MVC', en: 'Koi pond service management — ASP.NET Core 8 MVC' } },
     'php-chat-app': { desc: { vi: 'Ứng dụng chat PHP/MySQL', en: 'PHP/MySQL chat app' } },
+    'life-web': { desc: { vi: 'Quản lý việc và học tiếng Anh — Flask + React', en: 'Tasks and English practice — Flask + React' } },
     'android-compose-profile': { desc: { vi: 'Màn hình hồ sơ Android — Jetpack Compose', en: 'Android profile screen — Jetpack Compose' } }
   },
 
@@ -130,6 +131,38 @@ window.PORTFOLIO = {
       code: 'https://github.com/NhutIT-flu/Eyewear-System/pulls?q=author%3AKien0710',
       codeLabel: { vi: 'Xem PR của tôi', en: 'See my PRs' },
       hue: 28
+    },
+    {
+      slug: 'life-web',
+      users: { vi: 'Bản thân tôi, dùng hằng ngày', en: 'Myself, every day' },
+      status: { vi: 'Chạy local trên laptop (Flask phục vụ bản build React)', en: 'Runs locally on my laptop (Flask serves the React build)' },
+      title: 'Life Web',
+      year: 2026,
+      type: 'web',
+      role: { vi: 'Cá nhân · Full-stack', en: 'Solo · Full-stack' },
+      duration: { vi: 'Dự án cá nhân · 11–12/2026', en: 'Personal project · Nov–Dec 2026' },
+      stack: ['Python', 'Flask', 'SQLite', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Gemini API'],
+      summary: {
+        vi: 'Web app chạy local để quản lý việc hằng ngày và tự học tiếng Anh: việc có ưu tiên và nhắc hạn, nhật ký, shadowing, chat AI, thẻ từ vựng ôn theo lịch lặp lại.',
+        en: 'A local web app for daily tasks and self-study English: prioritised tasks with reminders, a diary, shadowing, AI chat and spaced-repetition flashcards.'
+      },
+      problem: {
+        vi: 'Tôi dùng nhiều app rời rạc cho lịch, nhắc việc, ghi chú và học tiếng Anh, nên khó giữ thói quen học đều mỗi ngày bên cạnh lớp Wall Street English.',
+        en: 'I used separate apps for calendar, reminders, notes and English study, which made it hard to keep a daily study habit alongside my Wall Street English classes.'
+      },
+      solution: [
+        { vi: 'Viết SPEC trước (phạm vi, quy tắc, thứ tự làm), rồi làm từng bước MVP và commit theo từng tính năng.', en: 'Wrote a SPEC first (scope, rules, build order), then shipped it step by step with one commit per feature.' },
+        { vi: 'Flask + SQLite một file: kiểm tra dữ liệu phía server, việc lặp lại tự dời sang lần kế tiếp, nâng cấp cột cho dữ liệu cũ.', en: 'Flask + single-file SQLite: server-side validation, repeating tasks roll forward, column upgrades for old data.' },
+        { vi: 'Thẻ từ vựng ôn theo hộp Leitner (1-2-4-7-15-30-60 ngày); chat với Gemini đặt vai trò gia sư mức A2, khoá API để trong .env.', en: 'Leitner-box flashcards (1-2-4-7-15-30-60 days); Gemini chat set up as an A2 tutor, API key kept in .env.' },
+        { vi: 'Sao lưu/khôi phục toàn bộ dữ liệu ra JSON, vẫn đọc được file định dạng cũ; dữ liệu cá nhân không đưa lên Git.', en: 'Full JSON backup/restore that still reads older formats; personal data is kept out of Git.' }
+      ],
+      results: [
+        { value: '33', label: { vi: 'API endpoint', en: 'API endpoints' } },
+        { value: '7', label: { vi: 'bảng SQLite', en: 'SQLite tables' } }
+      ],
+      live: '',
+      code: 'https://github.com/Kien0710/life-web',
+      hue: 152
     },
     {
       slug: 'koipond',
