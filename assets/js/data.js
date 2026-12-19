@@ -67,8 +67,7 @@ window.PORTFOLIO = {
     {
       slug: 'cinebook',
       users: { vi: 'Khách xem phim đặt vé online; quản lý rạp xếp lịch chiếu', en: 'Moviegoers booking online; cinema managers scheduling showtimes' },
-      // Sau khi deploy trên Render: điền link vào live (ví dụ 'https://cinebook-api.onrender.com') và đổi status
-      status: { vi: 'Có Dockerfile và render.yaml, sẵn sàng deploy lên Render', en: 'Dockerfile and render.yaml ready for Render' },
+      status: { vi: 'Đang chạy online trên Render (gói miễn phí: lần mở đầu chờ khoảng 1 phút, dữ liệu mẫu tạo lại khi máy chủ khởi động)', en: 'Live on Render (free tier: the first visit takes about a minute; sample data resets when the server restarts)' },
       title: 'CineBook API',
       year: 2026,
       type: 'backend',
@@ -99,7 +98,7 @@ window.PORTFOLIO = {
         { src: 'assets/img/cinebook-pick.jpg', cap: { vi: 'Chọn phim và suất chiếu (dữ liệu mẫu)', en: 'Picking a movie and showtime (sample data)' } },
         { src: 'assets/img/cinebook-swagger.jpg', cap: { vi: 'Tài liệu API bằng Swagger', en: 'API docs in Swagger' } }
       ],
-      live: '',
+      live: 'https://cinebook-api-5a61.onrender.com',
       code: 'https://github.com/Kien0710/cinebook-api',
       hue: 40
     },
