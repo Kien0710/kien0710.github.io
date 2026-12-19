@@ -10,8 +10,8 @@ window.PORTFOLIO = {
     shortName: 'TKLEE',
     role: { vi: 'Backend Developer', en: 'Backend Developer' },
     headline: {
-      vi: 'Sinh viên IT theo hướng Backend — xây dựng web, ứng dụng di động và đang mở rộng sang Data & AI.',
-      en: 'IT student focused on backend — building web and mobile apps, now expanding into Data & AI.'
+      vi: 'Sinh viên Công nghệ Thông tin tại UTH, theo hướng Backend. Tôi viết API và ứng dụng web bằng C# / ASP.NET Core và PHP, dùng SQL Server và MySQL.',
+      en: 'IT student at UTH, focused on backend. I build APIs and web apps with C# / ASP.NET Core and PHP, on SQL Server and MySQL.'
     },
     location: { vi: 'TP. Hồ Chí Minh', en: 'Ho Chi Minh City' },
     timezone: 'Asia/Ho_Chi_Minh',
@@ -22,19 +22,19 @@ window.PORTFOLIO = {
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
     bio: {
-      vi: 'Tôi là sinh viên Công nghệ Thông tin, định hướng Backend. Tôi đã xây dựng hệ thống quản lý dịch vụ trên ASP.NET Core theo kiến trúc nhiều tầng, ứng dụng chat bằng PHP/MySQL, và tham gia dự án nhóm như API bán hàng Eyewear hay AIPSO, một hệ thống Agent AI viết bằng TypeScript. Trước đó, công việc kỹ thuật tại Lotte Cinema rèn cho tôi thói quen vận hành có checklist, xử lý sự cố bình tĩnh và giữ hệ thống chạy ổn định đúng giờ. Hiện tôi đang tìm hiểu thêm về Data và AI để xây dựng những sản phẩm thông minh hơn.',
-      en: 'I am an Information Technology student focused on backend development. I have built a multi-layer service management system on ASP.NET Core, a PHP/MySQL chat application, and contributed to team projects such as the Eyewear store API and AIPSO, an AI-agent system written in TypeScript. Before that, technical work at Lotte Cinema taught me checklist-driven operations, calm troubleshooting and keeping systems running on schedule. I am now learning Data and AI to build smarter products.'
+      vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu.',
+      en: 'I study Information Technology at Ho Chi Minh City University of Transport. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings.'
     },
     statement: {
-      vi: 'Tôi thích làm cho hệ thống chạy ổn định — từ máy chiếu rạp phim tới API.',
-      en: 'I like making systems run reliably — from cinema projectors to APIs.'
+      vi: 'Tôi viết backend bằng C# và PHP, quen làm theo ticket, mở pull request và để người khác review code.',
+      en: 'I write backend code in C# and PHP, and I am used to working from tickets, opening pull requests and having my code reviewed.'
     }
   },
 
-  // Hai con số ở phần "Về tôi" trang chủ
+  // Hai con số ở phần "Về tôi" trang chủ (chỉ ghi số có thật, kiểm chứng được)
   stats: [
-    { value: '17', label: { vi: 'pull request trong dự án nhóm', en: 'pull requests in team projects' } },
-    { value: '5', label: { vi: 'ngôn ngữ lập trình đã dùng', en: 'programming languages used' } }
+    { value: '17', label: { vi: 'pull request ở AIPSO và Eyewear', en: 'pull requests in AIPSO and Eyewear' } },
+    { value: '20', label: { vi: 'tháng làm kỹ thuật ở Lotte Cinema', en: 'months of technical work at Lotte Cinema' } }
   ],
 
   // Các dòng log ở màn hình khởi động (preloader)
@@ -52,7 +52,7 @@ window.PORTFOLIO = {
   ],
 
   githubUser: 'Kien0710',
-  // Ngôn ngữ hiển thị ở trang Stack (GitHub tự đoán chưa chính xác: repo KoiPond bị tính là JavaScript)
+  // Ngôn ngữ hiển thị ở trang Stack
   githubLanguages: ['C# / .NET', 'PHP', 'TypeScript', 'Kotlin', 'SQL'],
   // Tên/mô tả hiển thị cho repo chưa có description trên GitHub
   githubRepoInfo: {
@@ -61,72 +61,77 @@ window.PORTFOLIO = {
     'android-compose-profile': { desc: { vi: 'Màn hình hồ sơ Android — Jetpack Compose', en: 'Android profile screen — Jetpack Compose' } }
   },
 
+  /* Mỗi dự án:
+     solution: mảng gạch đầu dòng (hoặc 1 đoạn văn)  ·  solutionLabel: tiêu đề riêng cho mục đó
+     results / problem / learned / gallery: không bắt buộc, bỏ trống thì không hiện
+     cover: ảnh chụp thật; không có thì trang tự vẽ bìa chữ đơn giản */
   projects: [
     {
       slug: 'aipso',
       title: 'AIPSO',
       year: 2026,
       type: 'ai',
-      role: { vi: 'Thành viên nhóm · Storage & Extension', en: 'Team member · Storage & Extension' },
+      role: { vi: 'Thành viên nhóm · Storage & cấu hình', en: 'Team member · Storage & settings' },
       duration: { vi: 'Đồ án nhóm · 12/2026', en: 'Team project · Dec 2026' },
-      stack: ['TypeScript', 'VS Code Extension API', 'Node.js', 'AI Agents', 'Unit testing'],
+      stack: ['TypeScript', 'VS Code Extension API', 'Node.js', 'Unit testing'],
       summary: {
-        vi: 'AI-driven Project Scaffolding Orchestrator: đội Agent AI tự viết yêu cầu, dựng khung, code và kiểm thử để ra website chạy được.',
-        en: 'AI-driven Project Scaffolding Orchestrator: a team of AI agents writes requirements, scaffolds, codes and tests a working website.'
+        vi: 'Extension VS Code dùng nhiều Agent AI để viết yêu cầu, dựng khung, sinh code và kiểm thử một website. Tôi làm lớp lưu trữ và phần cấu hình.',
+        en: 'A VS Code extension where several AI agents write requirements, scaffold, generate code and test a website. I built the storage layer and settings.'
       },
       problem: {
-        vi: 'Nhiều Agent AI cùng đọc ghi trạng thái dự án trong thư mục .aipso. Nếu ghi dở dang hoặc hai tiến trình chạy cùng lúc, dữ liệu sẽ hỏng. API key của người dùng cũng không được lưu dạng văn bản thường.',
-        en: 'Several AI agents read and write project state in the .aipso folder. A half-written file or two concurrent runs would corrupt it, and user API keys must never be stored as plain text.'
+        vi: 'Nhiều Agent cùng đọc ghi trạng thái dự án trong thư mục .aipso. Nếu một file bị ghi dở hoặc hai lần chạy chồng lên nhau thì dữ liệu hỏng. API key của người dùng cũng không được nằm trong file văn bản thường.',
+        en: 'Several agents read and write project state in the .aipso folder. A half-written file or two overlapping runs would corrupt it, and user API keys must not sit in a plain text file.'
       },
-      solution: {
-        vi: 'Xây dựng lớp lưu trữ .aipso: ghi ra file tạm rồi đổi tên (ghi nguyên tử), khoá run.lock chống chạy song song, sao lưu vào globalStorage của VS Code. Cấu hình AI cất API key trong SecretStorage. Thêm cơ chế phiếu lỗi chéo module để Agent tổng điều phối. Mỗi tính năng có PR kiểm thử riêng.',
-        en: 'Built the .aipso storage layer: write to a temp file then rename (atomic writes), a run.lock against concurrent runs, and backups to VS Code globalStorage. AI settings keep API keys in SecretStorage. Added cross-module issue tickets for the lead agent. Every feature shipped with its own test PR.'
-      },
+      solutionLabel: { vi: 'Phần tôi phụ trách', en: 'What I built' },
+      solution: [
+        { vi: 'Ghi file kiểu nguyên tử: ghi ra file tạm rồi mới đổi tên, nên không bao giờ còn file ghi dở.', en: 'Atomic writes: write to a temp file, then rename, so a half-written file never remains.' },
+        { vi: 'Khoá run.lock để hai lần chạy không ghi đè lên nhau.', en: 'A run.lock file so two runs cannot overwrite each other.' },
+        { vi: 'Sao lưu trạng thái vào globalStorage của VS Code.', en: 'State backups in VS Code globalStorage.' },
+        { vi: 'Cất API key trong SecretStorage thay vì file cấu hình.', en: 'API keys kept in SecretStorage instead of a settings file.' },
+        { vi: 'Phiếu lỗi giữa các module để Agent điều phối biết phần nào đang hỏng.', en: 'Cross-module issue tickets so the lead agent knows which part failed.' },
+        { vi: 'Mỗi tính năng có PR kiểm thử riêng.', en: 'Each feature came with its own test PR.' }
+      ],
       results: [
         { value: '8', label: { vi: 'PR đã merge', en: 'merged PRs' } },
-        { value: '4490', label: { vi: 'dòng code thêm mới', en: 'lines added' } },
-        { value: '4', label: { vi: 'tính năng, mỗi cái kèm bộ test', en: 'features, each with its own tests' } }
+        { value: '4490', label: { vi: 'dòng code thêm mới', en: 'lines added' } }
       ],
-      learned: {
-        vi: 'Khi nhiều tiến trình cùng ghi một nơi, tính toàn vẹn dữ liệu phải được thiết kế từ đầu: ghi nguyên tử, khoá và sao lưu.',
-        en: 'When many processes write to one place, integrity must be designed up front: atomic writes, locks and backups.'
-      },
       live: '',
       code: 'https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/pulls?q=author%3AKien0710',
-      hue: 275, pattern: 'dots'
+      codeLabel: { vi: 'Xem PR của tôi', en: 'See my PRs' },
+      hue: 275
     },
     {
       slug: 'eyewear-api',
       title: 'Eyewear System API',
       year: 2026,
       type: 'backend',
-      role: { vi: 'Thành viên nhóm · Backend / QA fix', en: 'Team member · Backend / QA fixes' },
+      role: { vi: 'Thành viên nhóm · Backend, sửa lỗi QA', en: 'Team member · Backend, QA fixes' },
       duration: { vi: 'Đồ án nhóm · 05–07/2026', en: 'Team project · May–Jul 2026' },
       stack: ['PHP', 'REST API', 'MySQL', 'Postman', 'Jira'],
       summary: {
-        vi: 'API cho hệ thống bán kính mắt: đơn hàng, thanh toán, giỏ hàng, voucher; quy trình sửa lỗi theo ticket Jira.',
-        en: 'API for an eyewear store: orders, payments, cart and vouchers, with a Jira-ticket bug-fix workflow.'
+        vi: 'API cho hệ thống bán kính mắt (đơn hàng, thanh toán, giỏ hàng, voucher). Tôi sửa lỗi và refactor theo ticket Jira từ nhóm QA.',
+        en: 'API for an eyewear store (orders, payments, cart, vouchers). I fixed and refactored it from QA Jira tickets.'
       },
       problem: {
-        vi: 'Nhóm QA báo nhiều lỗi ở luồng đặt hàng và thanh toán: route dùng sai phương thức HTTP, truy vấn sai tên bảng, lấy nhầm bản ghi thanh toán, phản hồi lỗi thiếu thông tin để debug.',
-        en: 'QA reported bugs across ordering and payment: wrong HTTP methods on routes, a query hitting the wrong table, the wrong payment record being fetched, and error responses too vague to debug.'
+        vi: 'QA báo lỗi ở luồng đặt hàng và thanh toán: route dùng sai phương thức HTTP, một truy vấn trỏ sai bảng, lấy nhầm bản ghi thanh toán, và thông báo lỗi quá chung chung để debug.',
+        en: 'QA reported bugs in ordering and payment: routes on the wrong HTTP method, a query hitting the wrong table, the wrong payment record being read, and error messages too vague to debug.'
       },
-      solution: {
-        vi: 'Sửa và refactor route đơn hàng, checkout (GET → POST), giỏ hàng và voucher; sửa truy vấn bảng orders và cách lấy trạng thái thanh toán theo id; chuẩn hoá phản hồi lỗi, thêm validation và logging; cập nhật Postman collection để QA kiểm lại. Mỗi thay đổi gắn mã ticket Jira (ESQ-860, ESQ-950…).',
-        en: 'Fixed and refactored order, checkout (GET → POST), cart and voucher routes; corrected the orders-table query and fetched payment status by id; standardised error responses with validation and logging; updated the Postman collection for QA. Every change was tied to a Jira ticket (ESQ-860, ESQ-950…).'
-      },
+      solutionLabel: { vi: 'Phần tôi phụ trách', en: 'What I did' },
+      solution: [
+        { vi: 'Đổi checkout từ GET sang POST; sửa route đơn hàng, giỏ hàng và voucher.', en: 'Moved checkout from GET to POST; fixed the order, cart and voucher routes.' },
+        { vi: 'Sửa truy vấn bảng orders và lấy trạng thái thanh toán theo đúng id.', en: 'Fixed the orders-table query and read payment status by the right id.' },
+        { vi: 'Chuẩn hoá phản hồi lỗi, thêm validation và log.', en: 'Standardised error responses, added validation and logging.' },
+        { vi: 'Cập nhật Postman collection để QA kiểm lại sau mỗi lần sửa.', en: 'Updated the Postman collection so QA could re-test each fix.' },
+        { vi: 'Mỗi commit ghi mã ticket Jira (ví dụ ESQ-860, ESQ-950).', en: 'Every commit references its Jira ticket (e.g. ESQ-860, ESQ-950).' }
+      ],
       results: [
         { value: '9', label: { vi: 'pull request', en: 'pull requests' } },
-        { value: '13', label: { vi: 'commit sửa lỗi & refactor', en: 'fix & refactor commits' } },
-        { value: 'Jira', label: { vi: 'quy trình ticket ↔ commit', en: 'ticket ↔ commit workflow' } }
+        { value: '13', label: { vi: 'commit sửa lỗi và refactor', en: 'fix and refactor commits' } }
       ],
-      learned: {
-        vi: 'Viết API cho người khác kiểm thử: lỗi phải rõ ràng, có Postman collection, và mỗi commit truy được về ticket.',
-        en: 'Building APIs for others to test: clear errors, a Postman collection, and every commit traceable to a ticket.'
-      },
       live: '',
       code: 'https://github.com/NhutIT-flu/Eyewear-System/pulls?q=author%3AKien0710',
-      hue: 28, pattern: 'bars'
+      codeLabel: { vi: 'Xem PR của tôi', en: 'See my PRs' },
+      hue: 28
     },
     {
       slug: 'koipond',
@@ -135,31 +140,33 @@ window.PORTFOLIO = {
       type: 'backend',
       role: { vi: 'Thành viên nhóm · Backend', en: 'Team member · Backend' },
       duration: { vi: 'Đồ án nhóm · 11/2024', en: 'Team project · Nov 2024' },
-      stack: ['ASP.NET Core 8', 'C#', 'Entity Framework Core', 'SQL Server', 'ASP.NET Identity', 'Bootstrap'],
+      stack: ['ASP.NET Core 8 MVC', 'C#', 'Entity Framework Core', 'SQL Server', 'ASP.NET Identity'],
       summary: {
-        vi: 'Hệ thống quản lý dịch vụ thiết kế & thi công hồ cá Koi, có phân quyền theo vai trò.',
-        en: 'Service management system for a koi pond design & construction business, with role-based access.'
+        vi: 'Hệ thống nhận và theo dõi yêu cầu thiết kế, thi công hồ cá Koi, có phân quyền Admin / Manager.',
+        en: 'A system to receive and track koi pond design and construction requests, with Admin / Manager roles.'
       },
       problem: {
-        vi: 'Doanh nghiệp thiết kế cảnh quan nhận yêu cầu thiết kế, thi công và phản hồi của khách qua nhiều kênh rời rạc; nhân viên khó theo dõi trạng thái từng yêu cầu và quản lý khách hàng, sản phẩm tập trung.',
-        en: 'A landscape design business received design requests, construction orders and customer feedback through scattered channels; staff could not track each request or manage customers and products in one place.'
+        vi: 'Công ty cảnh quan nhận yêu cầu thiết kế, thi công và phản hồi của khách qua nhiều kênh rời rạc, nhân viên khó biết yêu cầu nào đang ở bước nào.',
+        en: 'A landscaping business took design requests, construction orders and feedback through scattered channels, so staff could not tell where each request stood.'
       },
-      solution: {
-        vi: 'Xây dựng ứng dụng ASP.NET Core 8 MVC theo kiến trúc 3 tầng Repository → Service → Controller, đăng ký qua Dependency Injection. Dữ liệu dùng Entity Framework Core với SQL Server. Đăng nhập, quên mật khẩu và phân quyền Admin / Manager bằng ASP.NET Identity. Khách gửi yêu cầu thi công kèm file đính kèm; quản lý theo dõi trạng thái và phản hồi.',
-        en: 'Built an ASP.NET Core 8 MVC app with a 3-layer Repository → Service → Controller architecture wired through dependency injection. Data uses Entity Framework Core on SQL Server. Login, password reset and Admin / Manager roles use ASP.NET Identity. Customers submit construction requests with file attachments; managers track status and reply.'
-      },
-      results: [
-        { value: '3', label: { vi: 'tầng kiến trúc: Repository · Service · Controller', en: 'layers: Repository · Service · Controller' } },
-        { value: '10', label: { vi: 'controller MVC', en: 'MVC controllers' } },
-        { value: '6', label: { vi: 'module nghiệp vụ (khách hàng, nhân viên, sản phẩm, yêu cầu, đánh giá…)', en: 'business modules (customers, staff, products, requests, reviews…)' } }
+      solution: [
+        { vi: 'ASP.NET Core 8 MVC chia 3 tầng Repository, Service, Controller, nối với nhau bằng Dependency Injection.', en: 'ASP.NET Core 8 MVC in three layers (Repository, Service, Controller) wired with dependency injection.' },
+        { vi: 'Entity Framework Core trên SQL Server; ASP.NET Identity cho đăng nhập, quên mật khẩu và phân quyền.', en: 'Entity Framework Core on SQL Server; ASP.NET Identity for login, password reset and roles.' },
+        { vi: 'Khách gửi yêu cầu thi công kèm file; quản lý xem danh sách, cập nhật trạng thái và phản hồi.', en: 'Customers submit construction requests with files; managers list them, update status and reply.' },
+        { vi: 'Khi đưa repo lên công khai: gộp migration thành một bản để chạy được trên máy mới, đổi tên file upload sang GUID để không lộ tên và số điện thoại khách.', en: 'When publishing the repo: squashed migrations so it runs on a fresh machine, and renamed uploads to GUIDs so customer names and phone numbers are not exposed.' }
       ],
-      learned: {
-        vi: 'Tách tầng Repository và Service giúp controller gọn, dễ test và dễ thay đổi cơ sở dữ liệu.',
-        en: 'Separating repositories and services keeps controllers thin, testable and database-agnostic.'
-      },
+      results: [
+        { value: '17', label: { vi: 'commit của tôi trong repo nhóm', en: 'my commits in the team repo' } },
+        { value: '5', label: { vi: 'pull request', en: 'pull requests' } }
+      ],
+      cover: 'assets/img/koipond-home.jpg',
+      gallery: [
+        { src: 'assets/img/koipond-requests.jpg', cap: { vi: 'Danh sách yêu cầu thi công (dữ liệu thử)', en: 'Construction request list (test data)' } },
+        { src: 'assets/img/koipond-roles.jpg', cap: { vi: 'Trang quản lý vai trò', en: 'Role management page' } }
+      ],
       live: '',
       code: 'https://github.com/Kien0710/koipond-management',
-      hue: 200, pattern: 'grid'
+      hue: 200
     },
     {
       slug: 'chat-app',
@@ -170,29 +177,22 @@ window.PORTFOLIO = {
       duration: { vi: 'Đồ án nhóm', en: 'Team project' },
       stack: ['PHP', 'MySQL', 'JavaScript', 'HTML / CSS'],
       summary: {
-        vi: 'Ứng dụng nhắn tin trên web: tài khoản, danh bạ, lời mời kết bạn và giao diện gọi video.',
-        en: 'Web messaging app: accounts, contacts, friend requests and a video-call interface.'
+        vi: 'Ứng dụng nhắn tin trên web: đăng ký, đăng nhập, danh bạ và lời mời kết bạn. Phần nhắn tin trực tiếp và gọi video mới dừng ở giao diện.',
+        en: 'A web messaging app: sign-up, sign-in, contacts and friend requests. Live messaging and video calls are UI only so far.'
       },
-      problem: {
-        vi: 'Cần một ứng dụng chat cho phép người dùng đăng ký, kết bạn và trò chuyện, đồng thời đảm bảo an toàn tài khoản trước các lỗi phổ biến như lộ mật khẩu hay SQL injection.',
-        en: 'We needed a chat app where users can sign up, add friends and talk, while keeping accounts safe from common flaws such as leaked passwords and SQL injection.'
-      },
-      solution: {
-        vi: 'Xây dựng backend PHP + MySQL: mật khẩu băm bằng password_hash (bcrypt), mọi truy vấn đăng ký/đăng nhập/danh bạ dùng prepared statement, phiên đăng nhập bảo vệ trang chat. Giao diện JavaScript có tab Danh bạ / Lời mời / Đã gửi và hai bố cục gọi video (lưới, người nói).',
-        en: 'Built a PHP + MySQL backend: passwords hashed with password_hash (bcrypt), sign-up/sign-in/contact queries use prepared statements, and sessions protect the chat page. The JavaScript UI has Contacts / Requests / Sent tabs and two video-call layouts (grid, speaker).'
-      },
-      results: [
-        { value: 'bcrypt', label: { vi: 'băm mật khẩu', en: 'password hashing' } },
-        { value: '3', label: { vi: 'tab quản lý liên hệ', en: 'contact-management tabs' } },
-        { value: '2', label: { vi: 'bố cục gọi video', en: 'video-call layouts' } }
+      solution: [
+        { vi: 'Mật khẩu băm bằng password_hash (bcrypt).', en: 'Passwords hashed with password_hash (bcrypt).' },
+        { vi: 'Truy vấn đăng ký, đăng nhập và danh bạ dùng prepared statement để chặn SQL injection.', en: 'Sign-up, sign-in and contact queries use prepared statements against SQL injection.' },
+        { vi: 'Phiên đăng nhập bảo vệ trang chat.', en: 'Sessions protect the chat page.' },
+        { vi: 'Giao diện có tab Danh bạ / Lời mời / Đã gửi; nút gọi video, gọi thoại chưa nối với server.', en: 'The UI has Contacts / Requests / Sent tabs; the video and voice call buttons are not wired to a server yet.' }
       ],
-      learned: {
-        vi: 'Bảo mật nên làm từ đầu: dùng prepared statement và băm mật khẩu ngay từ phiên bản đầu tiên.',
-        en: 'Security belongs at the start: prepared statements and password hashing from the very first version.'
-      },
+      cover: 'assets/img/chat-main.jpg',
+      gallery: [
+        { src: 'assets/img/chat-signin.jpg', cap: { vi: 'Trang đăng nhập / đăng ký', en: 'Sign-in / sign-up page' } }
+      ],
       live: '',
       code: 'https://github.com/Kien0710/php-chat-app',
-      hue: 152, pattern: 'chat'
+      hue: 152
     },
     {
       slug: 'android-profile',
@@ -200,32 +200,19 @@ window.PORTFOLIO = {
       year: 2025,
       type: 'mobile',
       role: { vi: 'Cá nhân', en: 'Solo' },
-      duration: { vi: 'Bài thực hành', en: 'Practice project' },
-      stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android Studio'],
+      duration: { vi: 'Bài thực hành', en: 'Practice exercise' },
+      stack: ['Kotlin', 'Jetpack Compose', 'Material 3'],
       summary: {
-        vi: 'Màn hình hồ sơ cá nhân trên Android viết hoàn toàn bằng Jetpack Compose.',
-        en: 'An Android profile screen written entirely in Jetpack Compose.'
-      },
-      problem: {
-        vi: 'Làm quen với cách xây dựng giao diện Android hiện đại theo kiểu khai báo thay cho XML truyền thống.',
-        en: 'Learn modern declarative Android UI instead of traditional XML layouts.'
+        vi: 'Bài thực hành: một màn hình hồ sơ trên Android viết bằng Jetpack Compose.',
+        en: 'Practice exercise: an Android profile screen written in Jetpack Compose.'
       },
       solution: {
-        vi: 'Dựng màn hình bằng các composable: ảnh đại diện bo tròn có viền, tên, địa điểm, trạng thái, nút hành động và thanh điều hướng; dùng theme Material 3 cho màu và kiểu chữ.',
-        en: 'Composed the screen from composables — a bordered circular avatar, name, location, status line, action button and navigation icons — styled with a Material 3 theme.'
-      },
-      results: [
-        { value: 'Compose', label: { vi: 'UI khai báo, không XML', en: 'declarative UI, no XML' } },
-        { value: 'M3', label: { vi: 'theme Material 3', en: 'Material 3 theming' } },
-        { value: 'Kotlin', label: { vi: '100% Kotlin', en: '100% Kotlin' } }
-      ],
-      learned: {
-        vi: 'Compose giúp chia giao diện thành các khối nhỏ tái sử dụng — tư duy giống chia component trên web.',
-        en: 'Compose splits UI into small reusable pieces — the same thinking as web components.'
+        vi: 'Dựng màn hình từ các composable: ảnh đại diện bo tròn, tên, địa điểm, trạng thái, nút hành động và thanh điều hướng, dùng theme Material 3. Đây là bài làm quen với cách viết giao diện Android theo kiểu khai báo thay cho XML.',
+        en: 'Built the screen from composables (round avatar, name, location, status, action button, navigation icons) with a Material 3 theme. It was my first try at declarative Android UI instead of XML layouts.'
       },
       live: '',
       code: 'https://github.com/Kien0710/android-compose-profile',
-      hue: 275, pattern: 'dots'
+      hue: 275
     }
   ],
 
@@ -251,7 +238,7 @@ window.PORTFOLIO = {
 
   certifications: [],
 
-  // Mức độ: primary = Thành thạo | secondary = Sử dụng tốt | learning = Đang học
+  // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án
   skills: [
     { group: 'Backend', items: [['C# / ASP.NET Core MVC', 'primary'], ['Entity Framework Core', 'secondary'], ['ASP.NET Identity', 'secondary'], ['PHP', 'secondary'], ['REST API', 'secondary'], ['Postman', 'secondary']] },
     { group: 'Data & AI', items: [['SQL Server', 'secondary'], ['MySQL', 'secondary'], ['Thiết kế CSDL quan hệ', 'secondary'], ['Python', 'learning'], ['Machine Learning', 'learning']] },
@@ -265,7 +252,7 @@ window.PORTFOLIO = {
     { k: 'Database', v: 'SQL Server · MySQL' },
     { k: 'Framework', v: 'ASP.NET Core 8 · EF Core' },
     { k: 'Version control', v: 'Git · GitHub' },
-    { k: 'OS', v: 'Windows 11' }
+    { k: 'Công việc nhóm', v: 'Jira · Postman · Pull request review' }
   ],
 
   // Dữ liệu GitHub dự phòng khi API không khả dụng

@@ -44,17 +44,18 @@
 
   var UI = {
     vi: {
-      nav: { home: 'Trang chủ', work: 'Dự án', about: 'Giới thiệu', stack: 'Stack', contact: 'Liên hệ' },
+      nav: { home: 'Trang chủ', work: 'Dự án', about: 'Giới thiệu', stack: 'Stack', cv: 'CV', contact: 'Liên hệ' },
       skip: 'Bỏ qua tới nội dung',
-      hero: { kicker: 'Portfolio — 2026', viewWork: 'Xem dự án', cv: 'Tải CV', role: 'Vai trò', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
+      hero: { kicker: 'Portfolio — 2026', viewWork: 'Xem dự án', cv: 'Tải CV', viewCv: 'Xem CV', role: 'Vai trò', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
       work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
-      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Giải pháp', results: 'Kết quả', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
-      about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'Đang học' },
-      stack: { title: 'Stack', gh: 'GitHub', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu mẫu', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Tỉ lệ ngôn ngữ' },
-      contact: { title: 'Liên hệ', lead: 'Có dự án, vị trí phù hợp hay chỉ muốn trò chuyện về công nghệ? Tôi thường phản hồi trong vòng 24 giờ.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV (PDF)', cvHandle: 'Tải bản PDF mới nhất' },
-      footer: { cta: 'Cùng xây dựng', built: 'Viết tay bằng HTML · CSS · JS — 0 framework', top: 'Lên đầu trang' },
+      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
+      about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
+      stack: { title: 'Stack', gh: 'GitHub', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Tỉ lệ ngôn ngữ' },
+      contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
+      cv: { print: 'In / Lưu PDF', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
+      footer: { cta: 'Liên hệ', built: 'Viết tay bằng HTML · CSS · JS — 0 framework', top: 'Lên đầu trang' },
       palette: { ph: 'Gõ lệnh hoặc tìm kiếm…', go: 'Đi tới', project: 'Dự án', copyEmail: 'Sao chép email', openGh: 'Mở GitHub', openLi: 'Mở LinkedIn', cv: 'Tải CV', theme: 'Đổi giao diện sáng / tối', lang: 'Switch to English', empty: 'Không tìm thấy lệnh', action: 'Lệnh', link: 'Liên kết' },
       cursor: { view: 'Xem', open: 'Mở', copy: 'Sao chép', next: 'Tiếp', drag: 'Kéo' },
       notfound: { title: 'Không tìm thấy trang', back: 'Về trang chủ' },
@@ -62,17 +63,18 @@
       menu: 'Menu', theme: 'Đổi giao diện sáng/tối', langBtn: 'Đổi ngôn ngữ', paletteBtn: 'Mở bảng lệnh', home: 'Trang chủ'
     },
     en: {
-      nav: { home: 'Home', work: 'Work', about: 'About', stack: 'Stack', contact: 'Contact' },
+      nav: { home: 'Home', work: 'Work', about: 'About', stack: 'Stack', cv: 'CV', contact: 'Contact' },
       skip: 'Skip to content',
-      hero: { kicker: 'Portfolio — 2026', viewWork: 'View work', cv: 'Download CV', role: 'Role', loc: 'Based in', stack: 'Stack', status: 'Status' },
+      hero: { kicker: 'Portfolio — 2026', viewWork: 'View work', cv: 'Download CV', viewCv: 'View CV', role: 'Role', loc: 'Based in', stack: 'Stack', status: 'Status' },
       work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
-      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'Solution', results: 'Results', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
-      about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'Learning' },
-      stack: { title: 'Stack', gh: 'GitHub', live: 'Live sync', sample: 'Sample data', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Language share' },
-      contact: { title: 'Contact', lead: 'Have a project, a role that fits, or just want to talk tech? I usually reply within 24 hours.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV (PDF)', cvHandle: 'Download the latest PDF' },
-      footer: { cta: "Let's build together", built: 'Hand-written HTML · CSS · JS — 0 frameworks', top: 'Back to top' },
+      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
+      about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
+      stack: { title: 'Stack', gh: 'GitHub', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Language share' },
+      contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
+      cv: { print: 'Print / Save PDF', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
+      footer: { cta: 'Get in touch', built: 'Hand-written HTML · CSS · JS — 0 frameworks', top: 'Back to top' },
       palette: { ph: 'Type a command or search…', go: 'Go to', project: 'Project', copyEmail: 'Copy email', openGh: 'Open GitHub', openLi: 'Open LinkedIn', cv: 'Download CV', theme: 'Toggle light / dark', lang: 'Chuyển sang Tiếng Việt', empty: 'No matching command', action: 'Action', link: 'Link' },
       cursor: { view: 'View', open: 'Open', copy: 'Copy', next: 'Next', drag: 'Drag' },
       notfound: { title: 'Page not found', back: 'Back home' },
@@ -105,74 +107,18 @@
     };
   }
   var coverCache = {};
+  // Bìa chữ đơn giản khi dự án chưa có ảnh chụp thật (không vẽ giao diện giả)
   function cover(p) {
     if (p.cover) return p.cover;
     if (coverCache[p.slug]) return coverCache[p.slug];
-    var r = seeded(p.slug), hue = p.hue || 150, W = 1600, H = 1000;
-    var acc = 'hsl(' + hue + ' 85% 62%)', accDim = 'hsl(' + hue + ' 45% 32%)', bg = 'hsl(' + hue + ' 20% 6%)', panel = 'hsl(' + hue + ' 14% 9%)';
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">';
-    s += '<defs><radialGradient id="g" cx="85%" cy="0%" r="90%"><stop offset="0" stop-color="hsl(' + hue + ' 70% 38%)" stop-opacity=".55"/><stop offset="1" stop-color="' + bg + '" stop-opacity="0"/></radialGradient></defs>';
-    s += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/><rect width="' + W + '" height="' + H + '" fill="url(#g)"/>';
-    for (var gx = 0; gx <= W; gx += 80) s += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="rgba(255,255,255,.045)"/>';
-    for (var gy = 0; gy <= H; gy += 80) s += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="rgba(255,255,255,.045)"/>';
-    var x0 = 160, y0 = 150, w = 1280, h = 700;
-    s += '<rect x="' + (x0 + 24) + '" y="' + (y0 + 36) + '" width="' + w + '" height="' + h + '" fill="rgba(0,0,0,.35)"/>';
-    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="' + panel + '" stroke="rgba(255,255,255,.14)"/>';
-    s += '<line x1="' + x0 + '" y1="' + (y0 + 44) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 44) + '" stroke="rgba(255,255,255,.1)"/>';
-    ['#ff5f57', '#febc2e', '#28c840'].forEach(function (c, i) { s += '<circle cx="' + (x0 + 26 + i * 20) + '" cy="' + (y0 + 22) + '" r="6" fill="' + c + '" opacity=".85"/>'; });
-    s += '<text x="' + (x0 + w / 2) + '" y="' + (y0 + 27) + '" fill="rgba(255,255,255,.45)" font-family="monospace" font-size="15" text-anchor="middle">~/projects/' + esc(p.slug) + '</text>';
-    // code panel
-    var cx = x0 + 36, cy = y0 + 84, sideW = 460;
-    s += '<line x1="' + (x0 + sideW) + '" y1="' + (y0 + 44) + '" x2="' + (x0 + sideW) + '" y2="' + (y0 + h - 40) + '" stroke="rgba(255,255,255,.08)"/>';
-    for (var li = 0; li < 17; li++) {
-      var indent = [0, 0, 1, 1, 2, 1, 0][Math.floor(r() * 7)] * 26;
-      s += '<text x="' + cx + '" y="' + (cy + li * 32 + 5) + '" fill="rgba(255,255,255,.18)" font-family="monospace" font-size="13">' + (li + 1 < 10 ? ' ' : '') + (li + 1) + '</text>';
-      var bx = cx + 36 + indent, segs = 1 + Math.floor(r() * 3);
-      for (var sg = 0; sg < segs; sg++) {
-        var bw = 30 + r() * 120; if (bx + bw > x0 + sideW - 30) break;
-        var col = sg === 0 && r() > .45 ? acc : (r() > .7 ? 'hsl(' + ((hue + 160) % 360) + ' 60% 70%)' : 'rgba(255,255,255,.28)');
-        s += '<rect x="' + bx.toFixed(1) + '" y="' + (cy + li * 32 - 6) + '" width="' + bw.toFixed(1) + '" height="11" rx="2" fill="' + col + '" opacity="' + (sg === 0 ? .9 : .6) + '"/>';
-        bx += bw + 12;
-      }
-    }
-    // right visual
-    var rx = x0 + sideW + 48, ry = y0 + 84, rw = w - sideW - 96, rh = h - 170, k;
-    if (p.pattern === 'chat') {
-      for (k = 0; k < 7; k++) {
-        var me = k % 2 === 1, bwc = 160 + r() * 260, bh = 44 + Math.floor(r() * 2) * 30, by = ry + k * 74;
-        if (by + bh > ry + rh) break;
-        s += '<rect x="' + (me ? rx + rw - bwc : rx + 54).toFixed(1) + '" y="' + by + '" width="' + bwc.toFixed(1) + '" height="' + bh + '" rx="18" fill="' + (me ? acc : 'rgba(255,255,255,.1)') + '" opacity="' + (me ? .85 : 1) + '"/>';
-        if (!me) s += '<circle cx="' + (rx + 18) + '" cy="' + (by + 22) + '" r="18" fill="' + accDim + '"/>';
-      }
-    } else if (p.pattern === 'bars') {
-      var n = 14, gap = 14, bw2 = (rw - gap * (n - 1)) / n, pts = [];
-      for (k = 0; k < n; k++) {
-        var hh = rh * (.2 + r() * .7), xx = rx + k * (bw2 + gap);
-        s += '<rect x="' + xx.toFixed(1) + '" y="' + (ry + rh - hh).toFixed(1) + '" width="' + bw2.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + (k === n - 3 ? acc : 'rgba(255,255,255,.12)') + '"/>';
-        pts.push((xx + bw2 / 2).toFixed(1) + ',' + (ry + rh * (.15 + r() * .35)).toFixed(1));
-      }
-      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + acc + '" stroke-width="3"/>';
-    } else if (p.pattern === 'grid') {
-      var cols = 3, rows = 3, cg = 18, cw = (rw - cg * (cols - 1)) / cols, ch = (rh - cg * (rows - 1)) / rows;
-      for (var gr = 0; gr < rows; gr++) for (var gc = 0; gc < cols; gc++) {
-        var gx2 = rx + gc * (cw + cg), gy2 = ry + gr * (ch + cg), hot = r() > .78;
-        s += '<rect x="' + gx2.toFixed(1) + '" y="' + gy2.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + ch.toFixed(1) + '" fill="' + (hot ? accDim : 'rgba(255,255,255,.05)') + '" stroke="rgba(255,255,255,.1)"/>';
-        s += '<rect x="' + (gx2 + 18).toFixed(1) + '" y="' + (gy2 + 20).toFixed(1) + '" width="' + (cw * .45).toFixed(1) + '" height="10" rx="2" fill="' + (hot ? acc : 'rgba(255,255,255,.3)') + '"/>';
-        s += '<text x="' + (gx2 + 18).toFixed(1) + '" y="' + (gy2 + ch - 22).toFixed(1) + '" fill="rgba(255,255,255,.75)" font-family="monospace" font-size="30">' + (hot ? '200' : Math.floor(r() * 900 + 100)) + '</text>';
-      }
-    } else {
-      for (k = 0; k < 90; k++) {
-        var side = r() > .5, px = rx + (side ? rw * .55 : 0) + r() * rw * .45, py = ry + r() * rh;
-        s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (4 + r() * 6).toFixed(1) + '" fill="' + (side ? acc : 'rgba(255,255,255,.35)') + '" opacity="' + (.5 + r() * .5).toFixed(2) + '"/>';
-      }
-      s += '<line x1="' + (rx + rw * .5) + '" y1="' + ry + '" x2="' + (rx + rw * .52) + '" y2="' + (ry + rh) + '" stroke="' + acc + '" stroke-width="2" stroke-dasharray="10 8"/>';
-    }
-    // status bar
-    s += '<rect x="' + x0 + '" y="' + (y0 + h - 40) + '" width="' + w + '" height="40" fill="rgba(255,255,255,.04)"/>';
-    s += '<circle cx="' + (x0 + 24) + '" cy="' + (y0 + h - 20) + '" r="5" fill="' + acc + '"/>';
-    s += '<text x="' + (x0 + 40) + '" y="' + (y0 + h - 15) + '" fill="rgba(255,255,255,.55)" font-family="monospace" font-size="14">main  ✓ build passing   ' + esc(p.stack.slice(0, 3).join(' · ')) + '</text>';
-    s += '<text x="' + (x0 + w - 24) + '" y="' + (y0 + h - 15) + '" fill="rgba(255,255,255,.4)" font-family="monospace" font-size="14" text-anchor="end">' + p.year + '</text>';
-    s += '</svg>';
+    var hue = p.hue || 150, W = 1600, H = 900;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<rect width="' + W + '" height="' + H + '" fill="hsl(' + hue + ' 22% 9%)"/>' +
+      '<rect x="0" y="' + (H - 14) + '" width="' + W + '" height="14" fill="hsl(' + hue + ' 70% 60%)"/>' +
+      '<text x="220" y="250" fill="hsl(' + hue + ' 70% 70%)" font-family="monospace" font-size="30" letter-spacing="2">' + esc(String(p.type).toUpperCase()) + ' · ' + p.year + '</text>' +
+      '<text x="212" y="' + (H / 2 + 60) + '" fill="#f2f2f0" font-family="Inter Tight, Arial, sans-serif" font-weight="600" font-size="' + (p.title.length > 14 ? 110 : 150) + '" letter-spacing="-4">' + esc(p.title) + '</text>' +
+      '<text x="220" y="' + (H - 220) + '" fill="rgba(255,255,255,.6)" font-family="monospace" font-size="30">' + esc(p.stack.slice(0, 4).join('  ·  ')) + '</text>' +
+      '</svg>';
     return (coverCache[p.slug] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s));
   }
 
@@ -234,10 +180,10 @@
       '<div class="hero__top grid">' +
       '<div class="hero__kicker label" data-reveal style="--d:300ms"><span data-scramble>' + esc(u('hero.kicker')) + '</span></div>' +
       '<dl class="meta" data-reveal style="--d:450ms">' +
-      '<dt>R:</dt><dd class="meta__role">' + esc(t(P.role)) + '</dd>' +
-      '<dt>L:</dt><dd>' + esc(t(P.location)) + ' · ' + esc(P.tzLabel) + '</dd>' +
-      '<dt>S:</dt><dd>' + esc(P.stackShort) + '</dd>' +
-      '<dt>A:</dt><dd>' + (P.available ? '<span class="acc">●</span> ' : '') + esc(t(P.availability)) + '</dd>' +
+      '<dt>' + esc(u('hero.role')) + '</dt><dd class="meta__role">' + esc(t(P.role)) + '</dd>' +
+      '<dt>' + esc(u('hero.loc')) + '</dt><dd>' + esc(t(P.location)) + ' · ' + esc(P.tzLabel) + '</dd>' +
+      '<dt>' + esc(u('hero.stack')) + '</dt><dd>' + esc(P.stackShort) + '</dd>' +
+      '<dt>' + esc(u('hero.status')) + '</dt><dd>' + (P.available ? '<span class="acc">●</span> ' : '') + esc(t(P.availability)) + '</dd>' +
       '</dl></div>' +
       '<div class="hero__main">' +
       '<h1 class="hero__name" tabindex="-1" style="--fit-d:' + Math.min(1, 12 / nmMax).toFixed(3) + ';--fit-m:' + Math.min(1, 7 / nmMax).toFixed(3) + '">' + lines(nm.map(esc), 0, 90) + '</h1>' +
@@ -245,7 +191,7 @@
       '<p class="hero__headline" data-reveal style="--d:350ms">' + esc(t(P.headline)) + '</p>' +
       '<div class="hero__cta" data-reveal style="--d:550ms">' +
       '<button type="button" class="btn btn--acc" data-scroll="#selected" data-magnetic>' + esc(u('hero.viewWork')) + ' ' + arrow('down') + '</button>' +
-      (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download data-magnetic>' + esc(u('hero.cv')) + ' ' + arrow('down') + '</a>' : '<a class="btn" href="#/contact" data-magnetic>' + esc(u('nav.contact')) + ' →</a>') +
+      (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download data-magnetic>' + esc(u('hero.cv')) + ' ' + arrow('down') + '</a>' : '<a class="btn" href="#/cv" data-magnetic>' + esc(u('hero.viewCv')) + ' →</a>') +
       '</div></div></div></section>' +
 
       '<section class="section container" id="selected">' +
@@ -297,35 +243,44 @@
     var p = D.projects[idx], next = D.projects[(idx + 1) % D.projects.length];
     var links = '';
     if (p.live) links += '<a class="btn btn--acc" href="' + esc(p.live) + '" target="_blank" rel="noopener" data-magnetic>' + esc(u('kase.live')) + ' ' + arrow() + '</a>';
-    if (p.code) links += '<a class="btn" href="' + esc(p.code) + '" target="_blank" rel="noopener" data-magnetic>' + esc(u('kase.code')) + ' ' + arrow() + '</a>';
+    if (p.code) links += '<a class="btn" href="' + esc(p.code) + '" target="_blank" rel="noopener" data-magnetic>' + esc(p.codeLabel ? t(p.codeLabel) : u('kase.code')) + ' ' + arrow() + '</a>';
     var trackItems = ''; for (var i = 0; i < 4; i++) trackItems += '<span>' + esc(next.title) + ' →</span>';
     function block(label, body, n) {
       return '<div class="case-block grid"><div class="case-block__label label" data-reveal><b>' + pad2(n) + '</b> ' + esc(label) + '</div>' +
         '<div class="case-block__body" data-reveal style="--d:100ms">' + body + '</div></div>';
     }
-    var results = '<div class="results">' + p.results.map(function (r, i) {
+    var results = '<div class="results">' + (p.results || []).map(function (r, i) {
       return '<div class="result" data-reveal style="--d:' + (i * 100) + 'ms"><div class="result__v" data-count-text="' + esc(r.value) + '">' + esc(r.value) + '</div><div class="result__l label">' + esc(t(r.label)) + '</div></div>';
     }).join('') + '</div>';
+    var sol = Array.isArray(p.solution)
+      ? '<ul class="case-list">' + p.solution.map(function (x) { return '<li>' + esc(t(x)) + '</li>'; }).join('') + '</ul>'
+      : '<p>' + esc(t(p.solution)) + '</p>';
+    var parts = [];
+    if (p.problem) parts.push([u('kase.problem'), '<p>' + esc(t(p.problem)) + '</p>']);
+    parts.push([p.solutionLabel ? t(p.solutionLabel) : u('kase.solution'), sol]);
+    if (p.gallery && p.gallery.length) parts.push([u('kase.shots'), p.gallery.map(function (g) {
+      return '<figure class="shot"><img src="' + esc(g.src) + '" alt="' + esc(t(g.cap)) + '" loading="lazy" decoding="async"><figcaption class="label">' + esc(t(g.cap)) + '</figcaption></figure>';
+    }).join('')]);
+    parts.push([u('kase.stack'), '<div class="chips">' + p.stack.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>']);
+    if (p.results && p.results.length) parts.push([u('kase.results'), results]);
+    if (p.learned) parts.push([u('kase.learned'), '<p>' + esc(t(p.learned)) + '</p>']);
+    var blocks = parts.map(function (b, i) { return block(b[0], b[1], i + 1); });
     return '<article>' +
       '<section class="case-hero container">' +
       '<div class="case-nav label" data-reveal><a class="link-u" href="#/work">← ' + esc(u('kase.back')) + '</a><span>' + pad2(idx + 1) + ' ' + u('kase.of') + ' ' + pad2(D.projects.length) + '</span></div>' +
       '<h1 class="case-title" tabindex="-1" data-reveal-lines>' + lines(wrapWords(p.title, p.title.length > 16 ? 2 : 1).map(esc)) + '</h1>' +
       '<p class="case-summary" data-reveal style="--d:200ms">' + esc(t(p.summary)) + '</p>' +
       '<dl class="case-meta grid" data-reveal style="--d:300ms">' +
-      '<div><dt>R: ' + esc(u('kase.role')) + '</dt><dd>' + esc(t(p.role)) + '</dd></div>' +
-      '<div><dt>Y: ' + esc(u('kase.year')) + '</dt><dd>' + p.year + '</dd></div>' +
-      '<div><dt>T: ' + esc(u('kase.duration')) + '</dt><dd>' + esc(t(p.duration)) + '</dd></div>' +
-      '<div><dt>C: ' + esc(u('types.' + p.type)) + '</dt><dd>' + esc(p.stack.slice(0, 2).join(' · ')) + '</dd></div>' +
+      '<div><dt>' + esc(u('kase.role')) + '</dt><dd>' + esc(t(p.role)) + '</dd></div>' +
+      '<div><dt>' + esc(u('kase.year')) + '</dt><dd>' + p.year + '</dd></div>' +
+      '<div><dt>' + esc(u('kase.duration')) + '</dt><dd>' + esc(t(p.duration)) + '</dd></div>' +
+      '<div><dt>' + esc(u('types.' + p.type)) + '</dt><dd>' + esc(p.stack.slice(0, 2).join(' · ')) + '</dd></div>' +
       '</dl>' +
       (links ? '<div class="case-links" data-reveal style="--d:400ms">' + links + '</div>' : '') +
       '<figure class="cover" data-reveal="fade" style="--d:200ms"><img src="' + cover(p) + '" alt="' + esc(p.title) + '" data-parallax decoding="async"></figure>' +
       '</section>' +
       '<section class="container">' +
-      block(u('kase.problem'), '<p>' + esc(t(p.problem)) + '</p>', 1) +
-      block(u('kase.solution'), '<p>' + esc(t(p.solution)) + '</p>', 2) +
-      block(u('kase.stack'), '<div class="chips">' + p.stack.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>', 3) +
-      block(u('kase.results'), results, 4) +
-      block(u('kase.learned'), '<p>“' + esc(t(p.learned)) + '”</p>', 5) +
+      blocks.join('') +
       '</section>' +
       '<a class="next" href="#/work/' + esc(next.slug) + '" data-cursor="next">' +
       '<div class="next__label label container"><b>' + esc(u('kase.next')) + '</b> ' + pad2(((idx + 1) % D.projects.length) + 1) + '</div>' +
@@ -339,7 +294,7 @@
     function dots(n) { return '<span class="lvl" aria-hidden="true"><i class="' + (n >= 1 ? 'on' : '') + '"></i><i class="' + (n >= 2 ? 'on' : '') + '"></i><i class="' + (n >= 3 ? 'on' : '') + '"></i></span>'; }
     function tl(rows) {
       return rows.map(function (e, i) {
-        var bullets = (e.bullets || []).map(function (b) { return '<li><b>' + esc(t(b.k)) + '</b> — ' + esc(t(b.v)) + '</li>'; }).join('');
+        var bullets = (e.bullets || []).map(function (b) { return '<li><b>' + esc(t(b.k)) + ':</b> ' + esc(t(b.v)) + '</li>'; }).join('');
         return '<div class="tl-row" data-reveal style="--d:' + (i * 80) + 'ms"><span class="tl-row__period">' + esc(t(e.period)) + '</span><span class="tl-row__title">' + esc(t(e.title)) + '</span><span class="tl-row__org">' + esc(t(e.org)) + '</span><span class="tl-row__note">' + esc(t(e.note) || '') + '</span>' +
           (bullets ? '<ul class="tl-row__bullets">' + bullets + '</ul>' : '') + '</div>';
       }).join('');
@@ -356,10 +311,10 @@
       '<section class="section container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.exp'))]) + '</h2><span class="label" data-reveal>' + pad2((D.experience || []).length) + '</span></div>' +
       tl(D.experience || []) + '<div class="rule" data-reveal="rule"></div></section>' +
       '<section class="section--tight container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.skills'))]) + '</h2>' +
-      '<div class="legend label" data-reveal><span>' + dots(3) + esc(u('about.primary')) + '</span><span>' + dots(2) + esc(u('about.secondary')) + '</span><span>' + dots(1) + esc(u('about.learning')) + '</span></div></div>' +
+      '</div>' +
       '<div class="skills">' + (D.skills || []).map(function (g, gi) {
         return '<div class="skill-group" data-reveal style="--d:' + (gi * 90) + 'ms"><h3>' + esc(g.group) + '</h3><ul>' + g.items.map(function (it) {
-          return '<li class="is-' + it[1] + '"><span>' + esc(it[0]) + '</span>' + dots(lvl[it[1]] || 1) + '<span class="sr-only">' + esc(u('about.' + it[1])) + '</span></li>';
+          return '<li class="is-' + it[1] + '"><span>' + esc(it[0]) + '</span>' + (it[1] === 'learning' ? '<span class="tag mono">' + esc(u('about.learning')) + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div></section>' +
       '<section class="section container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.edu'))]) + '</h2></div>' +
@@ -393,7 +348,7 @@
     var rows = socials.filter(function (s) { return s.id !== 'email'; }).map(function (s) {
       return { label: s.label, handle: handleOf(s.url), url: s.url, ext: isExternal(s.url) };
     });
-    if (P.cv) rows.push({ label: u('contact.cvRow'), handle: u('contact.cvHandle'), url: P.cv, ext: false, dl: true });
+    rows.push(P.cv ? { label: u('contact.cvRow'), handle: u('contact.cvHandle'), url: P.cv, ext: false, dl: true } : { label: u('contact.cvRow'), handle: u('contact.cvPage'), url: '#/cv', ext: false });
     return '<section class="page-head container" style="padding-bottom:0">' +
       '<div class="label" data-reveal>' + (P.available ? '<span class="acc">●</span> ' : '') + '<b>' + esc(t(P.availability)) + '</b></div>' +
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('contact.title'))]) + '</h1>' +
@@ -404,6 +359,48 @@
         return '<a class="social" href="' + esc(r.url) + '"' + (r.ext ? ' target="_blank" rel="noopener"' : '') + (r.dl ? ' download' : '') + ' data-cursor="open" data-reveal style="--d:' + (i * 70) + 'ms">' +
           '<span class="social__idx">' + pad2(i + 1) + '</span><span class="social__name">' + esc(r.label) + '</span><span class="social__handle mono">' + esc(r.handle) + '</span><span class="social__arr" aria-hidden="true">' + (r.dl ? '↓' : '→') + '</span></a>';
       }).join('') + '</div></section>' + footer();
+  }
+
+  function viewCV() {
+    var gh = social('github'), li = social('linkedin');
+    var site = 'kien0710.github.io';
+    var contacts = [esc(t(P.location)), '<a href="mailto:' + esc(P.email) + '">' + esc(P.email) + '</a>']
+      .concat(gh ? ['<a href="' + esc(gh.url) + '">' + esc(handleOf(gh.url)) + '</a>'] : [])
+      .concat(li ? ['<a href="' + esc(li.url) + '">LinkedIn</a>'] : [])
+      .concat(['<a href="https://' + site + '">' + site + '</a>']);
+    function list(x) { return Array.isArray(x) ? x.map(t) : [t(x)]; }
+    function sec(title, body) { return '<section class="cv__sec"><h2 class="cv__h">' + esc(title) + '</h2>' + body + '</section>'; }
+    var exp = (D.experience || []).map(function (e) {
+      return '<div class="cv__item"><div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>' +
+        '<ul>' + (e.bullets || []).map(function (b) { return '<li>' + esc(t(b.k)) + ': ' + esc(t(b.v)) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    var proj = D.projects.filter(function (p) { return p.type !== 'mobile' || p.role.vi !== 'Cá nhân'; }).map(function (p) {
+      var pts = list(p.solution).slice(0, 3);
+      var link = p.code ? ' · <a href="' + esc(p.code) + '">' + esc(p.code.indexOf('/pulls') > 0 ? 'PR' : 'GitHub') + '</a>' : '';
+      return '<div class="cv__item"><div class="cv__row"><b>' + esc(p.title) + '</b><span>' + esc(t(p.duration)) + '</span></div>' +
+        '<div class="cv__sub">' + esc(t(p.role)) + ' · ' + esc(p.stack.join(', ')) + link + '</div>' +
+        (pts.length > 1 ? '<ul>' + pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(t(p.summary)) + '</p>') + '</div>';
+    }).join('');
+    var skills = (D.skills || []).map(function (g) {
+      return '<div class="cv__skill"><b>' + esc(g.group) + ':</b> ' + g.items.map(function (it) { return esc(it[0]) + (it[1] === 'learning' ? ' (' + esc(u('cv.learning')) + ')' : ''); }).join(', ') + '</div>';
+    }).join('');
+    var edu = (D.education || []).map(function (e) {
+      return '<div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>';
+    }).join('');
+    return '<section class="page-head container cv-head no-print">' +
+      '<div class="label" data-reveal><b>CV</b> · ' + esc(P.name) + '</div>' +
+      '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines(['CV']) + '</h1>' +
+      '<p class="case-summary" data-reveal style="--d:150ms">' + esc(u('cv.hint')) + '</p>' +
+      '<div class="case-links" data-reveal style="--d:250ms"><button type="button" class="btn btn--acc" data-print data-magnetic>' + esc(u('cv.print')) + ' ' + arrow('down') + '</button>' +
+      (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download>' + esc(u('hero.cv')) + '</a>' : '') + '</div></section>' +
+      '<section class="container cv-wrap"><article class="cv" data-reveal="fade">' +
+      '<header class="cv__top"><h1 class="cv__name">' + esc(P.name) + '</h1><div class="cv__role">' + esc(t(P.role)) + '</div><div class="cv__contact">' + contacts.join(' · ') + '</div></header>' +
+      sec(u('cv.summary'), '<p>' + esc(t(P.headline)) + '</p>') +
+      sec(u('cv.edu'), edu) +
+      sec(u('cv.projects'), proj) +
+      sec(u('cv.exp'), exp) +
+      sec(u('cv.skills'), skills) +
+      '</article></section>' + '<div class="no-print">' + footer() + '</div>';
   }
 
   function viewNotFound() {
@@ -420,7 +417,7 @@
     var parts = h.slice(2).split('?')[0].split('/').filter(Boolean);
     var name = parts[0] || 'home';
     if (name === 'work' && parts[1]) return { name: 'case', slug: decodeURIComponent(parts[1]), key: 'work/' + parts[1], path: '/' + parts.join('/') };
-    if (['home', 'work', 'about', 'stack', 'contact'].indexOf(name) < 0) return { name: '404', key: '404', path: '/' + parts.join('/') };
+    if (['home', 'work', 'about', 'stack', 'cv', 'contact'].indexOf(name) < 0) return { name: '404', key: '404', path: '/' + parts.join('/') };
     return { name: name, key: name, path: name === 'home' ? '/' : '/' + name };
   }
   function viewFor(r) {
@@ -431,6 +428,7 @@
       case 'about': return viewAbout();
       case 'stack': return viewStack();
       case 'contact': return viewContact();
+      case 'cv': return viewCV();
       default: return viewNotFound();
     }
   }
@@ -554,6 +552,7 @@
       el.addEventListener('click', function () { var tg = $(el.getAttribute('data-scroll')); if (tg) smoothTo(tg.getBoundingClientRect().top + window.scrollY - 40); });
     });
     $$('[data-top]', root).forEach(function (el) { el.addEventListener('click', function () { smoothTo(0); }); });
+    $$('[data-print]', root).forEach(function (el) { el.addEventListener('click', function () { window.print(); }); });
     // Filters
     $$('[data-filter]', root).forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter'), true); }); });
     if (state.route.name === 'work') applyFilter(state.filter, false);
@@ -944,7 +943,7 @@
   var palItems = [], palSel = 0, palReturn = null;
   function commands() {
     var c = [];
-    ['home', 'work', 'about', 'stack', 'contact'].forEach(function (r) {
+    ['home', 'work', 'about', 'stack', 'cv', 'contact'].forEach(function (r) {
       c.push({ label: u('palette.go') + ': ' + u('nav.' + r), hint: u('palette.go'), run: function () { go(r === 'home' ? '/' : '/' + r); } });
     });
     D.projects.forEach(function (p) { c.push({ label: p.title, hint: u('palette.project'), run: function () { go('/work/' + p.slug); } }); });
@@ -953,6 +952,7 @@
     if (gh) c.push({ label: u('palette.openGh'), hint: u('palette.link') + ' ↗', run: function () { window.open(gh.url, '_blank', 'noopener'); } });
     if (li) c.push({ label: u('palette.openLi'), hint: u('palette.link') + ' ↗', run: function () { window.open(li.url, '_blank', 'noopener'); } });
     if (P.cv) c.push({ label: u('palette.cv'), hint: 'PDF', run: function () { var a = document.createElement('a'); a.href = P.cv; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); } });
+    else c.push({ label: u('hero.viewCv'), hint: 'CV', run: function () { go('/cv'); } });
     c.push({ label: u('palette.theme'), hint: u('palette.action'), run: toggleTheme });
     c.push({ label: u('palette.lang'), hint: u('palette.action'), run: toggleLang });
     return c;
@@ -1069,18 +1069,18 @@
     var countEl = $('[data-hud-count]'), barEl = $('[data-hud-bar]'), logEl = $('[data-hud-log]');
     var fontsReady = false, skip = false, logged = 0;
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fontsReady = true; });
-    setTimeout(function () { fontsReady = true; }, 2500); // không chờ quá lâu nếu mạng chậm
+    setTimeout(function () { fontsReady = true; }, 1200); // không chờ quá lâu nếu mạng chậm
     var skipFn = function () { skip = true; };
     pre.addEventListener('click', skipFn);
     document.addEventListener('keydown', skipFn, { once: true });
 
-    var start = performance.now(), MIN = 1500, prog = 0;
+    var start = performance.now(), MIN = 650, prog = 0;
     return new Promise(function (resolve) {
       (function f(now) {
         var timeK = clamp((now - start) / MIN, 0, 1);
         var target = fontsReady ? timeK : Math.min(timeK, .86);
         if (skip) target = 1;
-        prog = skip ? 1 : lerp(prog, target, .12);
+        prog = skip ? 1 : lerp(prog, target, .2);
         if (target === 1 && prog > .995) prog = 1;
         countEl.textContent = ('00' + Math.floor(prog * 100)).slice(-3);
         barEl.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
@@ -1093,10 +1093,10 @@
       })(start);
     }).then(function () {
       $('[data-hud-state]').textContent = 'READY';
-      return wait(skip ? 50 : 260);
+      return wait(skip ? 50 : 120);
     }).then(function () {
       pre.classList.add('is-leaving');
-      return wait(skip ? 120 : 420);
+      return wait(skip ? 120 : 260);
     }).then(function () {
       clearInterval(hudTimer);
       pre.removeEventListener('click', skipFn);
@@ -1105,9 +1105,9 @@
       sstore('pf-booted', '1');
       var cells = $$('i', tiles), order = cells.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
       var anims = cells.map(function (cell, i) {
-        return cell.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 620, delay: order[i] * 26, easing: EASE_IO, fill: 'forwards' });
+        return cell.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 480, delay: order[i] * 12, easing: EASE_IO, fill: 'forwards' });
       });
-      setTimeout(revealPage, 300);
+      setTimeout(revealPage, 200);
       return Promise.all(anims.map(function (a) { return a.finished; }));
     }).then(function () {
       tiles.classList.remove('is-running'); tiles.innerHTML = '';
