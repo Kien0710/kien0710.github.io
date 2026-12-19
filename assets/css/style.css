@@ -525,6 +525,9 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2)
   .cv__sec { margin-top: 11px; }
   .cv__h { margin-bottom: 6px; padding-bottom: 4px; }
   .cv__item { break-inside: avoid; }
+  .cv__row span, .cv__sub, .cv__contact { font-size: 10px; }
+  .cv__h { font-size: 10px; }
+  .cv__row b { font-size: 11px; }
   .cv a { color: #161616; }
 }
 .cert-items { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; margin-top: 14px; font-size: 14px; color: var(--fg-2); }
@@ -541,3 +544,14 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2)
 .ns { padding: 120px 24px; max-width: 760px; margin: auto; line-height: 1.55; }
 .ns h1 { font-size: 40px; } .ns h2 { margin-top: 28px; font-size: 22px; } .ns ul { margin-left: 20px; list-style: disc; } .ns a { text-decoration: underline; }
 .statement .line, .statement .line > span { text-wrap: balance; }
+
+/* ===== Sơ đồ kiến trúc (case study) ===== */
+.arch { display: grid; gap: 0; counter-reset: none; }
+.arch__layer { position: relative; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(120px, .8fr) 2fr; gap: 16px; align-items: baseline; padding: 14px 16px; border: 1px solid var(--line-2); }
+.arch__layer + .arch__layer { margin-top: 22px; }
+.arch__layer + .arch__layer::before { content: "↓"; position: absolute; left: 24px; top: -21px; color: var(--mute); font-size: 14px; line-height: 20px; }
+.arch__layer:last-child { border-style: dashed; }
+.arch__layer b { font-family: var(--mono); font-weight: 500; font-size: 14px; }
+.arch__role { color: var(--fg-2); font-size: 15px; line-height: 1.4; }
+.arch__detail { color: var(--mute); font-size: 14px; }
+@media (max-width: 700px) { .arch__layer { grid-template-columns: 1fr; gap: 4px; } }

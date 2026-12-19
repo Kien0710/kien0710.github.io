@@ -21,6 +21,8 @@ window.PORTFOLIO = {
     stackShort: 'C# · ASP.NET Core · PHP · SQL Server · MySQL',
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
+    // File PDF tạo sẵn từ trang #/cv (tiếng Việt / tiếng Anh). Sửa thông tin CV thì nhờ tạo lại 2 file này.
+    cvPdf: { vi: 'assets/cv/LeHoTrungKien-CV.pdf', en: 'assets/cv/LeHoTrungKien-CV-EN.pdf' },
     bio: {
       vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu.',
       en: 'I study Information Technology at Ho Chi Minh City University of Transport. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings.'
@@ -134,6 +136,13 @@ window.PORTFOLIO = {
       role: { vi: 'Thành viên nhóm · Backend', en: 'Team member · Backend' },
       duration: { vi: 'Đồ án nhóm · 11/2024', en: 'Team project · Nov 2024' },
       stack: ['ASP.NET Core 8 MVC', 'C#', 'Entity Framework Core', 'SQL Server', 'ASP.NET Identity'],
+      // Kiến trúc: lấy đúng từ cấu trúc solution KoiPond.sln (3 project, đếm file thật)
+      architecture: [
+        { name: 'KoiPond.Web', role: { vi: 'Giao diện MVC, phân quyền', en: 'MVC UI, authorization' }, detail: { vi: '11 controller · Razor views · ASP.NET Identity', en: '11 controllers · Razor views · ASP.NET Identity' } },
+        { name: 'KoiPond.Services', role: { vi: 'Nghiệp vụ', en: 'Business logic' }, detail: { vi: '8 service: dự án, yêu cầu dịch vụ, thi công, khách hàng…', en: '8 services: projects, service requests, construction, customers…' } },
+        { name: 'KoiPond.Repositories', role: { vi: 'Truy cập dữ liệu', en: 'Data access' }, detail: { vi: '8 repository · 18 entity · EF Core 8', en: '8 repositories · 18 entities · EF Core 8' } },
+        { name: 'SQL Server', role: { vi: 'Cơ sở dữ liệu', en: 'Database' }, detail: { vi: 'Migration bằng EF Core', en: 'EF Core migrations' } }
+      ],
       summary: {
         vi: 'Hệ thống nhận và theo dõi yêu cầu thiết kế, thi công hồ cá Koi, có phân quyền Admin / Manager.',
         en: 'A system to receive and track koi pond design and construction requests, with Admin / Manager roles.'

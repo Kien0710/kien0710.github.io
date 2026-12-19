@@ -49,11 +49,11 @@
       work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
-      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
+      kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', arch: 'Kiến trúc', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
       about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', certView: 'Xem chứng chỉ', certId: 'Mã', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
       stack: { title: 'GitHub', gh: 'Tổng quan', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Ngôn ngữ đã dùng trong repo' },
       contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
-      cv: { print: 'In / Lưu PDF', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
+      cv: { print: 'In / Lưu PDF', download: 'Tải CV (PDF)', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
       footer: { cta: 'Liên hệ', built: 'Tự viết bằng HTML, CSS, JavaScript', source: 'Mã nguồn', top: 'Lên đầu trang' },
       palette: { ph: 'Gõ lệnh hoặc tìm kiếm…', go: 'Đi tới', project: 'Dự án', copyEmail: 'Sao chép email', openGh: 'Mở GitHub', openLi: 'Mở LinkedIn', cv: 'Tải CV', theme: 'Đổi giao diện sáng / tối', lang: 'Switch to English', empty: 'Không tìm thấy lệnh', action: 'Lệnh', link: 'Liên kết' },
       cursor: { view: 'Xem', open: 'Mở', copy: 'Sao chép', next: 'Tiếp', drag: 'Kéo' },
@@ -67,11 +67,11 @@
       work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
-      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
+      kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', arch: 'Architecture', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
       about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', certView: 'View credential', certId: 'ID', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
       stack: { title: 'GitHub', gh: 'Overview', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Languages used in my repos' },
       contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
-      cv: { print: 'Print / Save PDF', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
+      cv: { print: 'Print / Save PDF', download: 'Download CV (PDF)', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
       footer: { cta: 'Get in touch', built: 'Built by hand with HTML, CSS, JavaScript', source: 'Source', top: 'Back to top' },
       palette: { ph: 'Type a command or search…', go: 'Go to', project: 'Project', copyEmail: 'Copy email', openGh: 'Open GitHub', openLi: 'Open LinkedIn', cv: 'Download CV', theme: 'Toggle light / dark', lang: 'Chuyển sang Tiếng Việt', empty: 'No matching command', action: 'Action', link: 'Link' },
       cursor: { view: 'View', open: 'Open', copy: 'Copy', next: 'Next', drag: 'Drag' },
@@ -268,6 +268,9 @@
     var parts = [];
     if (p.problem) parts.push([u('kase.problem'), '<p>' + esc(t(p.problem)) + '</p>']);
     parts.push([p.solutionLabel ? t(p.solutionLabel) : u('kase.solution'), sol]);
+    if (p.architecture && p.architecture.length) parts.push([u('kase.arch'), '<ol class="arch" aria-label="' + esc(u('kase.arch')) + '">' + p.architecture.map(function (l) {
+      return '<li class="arch__layer"><b>' + esc(l.name) + '</b><span class="arch__role">' + esc(t(l.role)) + '</span><span class="arch__detail">' + esc(t(l.detail)) + '</span></li>';
+    }).join('') + '</ol>']);
     if (p.gallery && p.gallery.length) parts.push([u('kase.shots'), p.gallery.map(function (g) {
       return '<figure class="shot"><img src="' + esc(g.src) + '" alt="' + esc(t(g.cap)) + '" loading="lazy" decoding="async"><figcaption class="label">' + esc(t(g.cap)) + '</figcaption></figure>';
     }).join('')]);
@@ -417,7 +420,7 @@
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines(['CV']) + '</h1>' +
       '<p class="case-summary" data-reveal style="--d:150ms">' + esc(u('cv.hint')) + '</p>' +
       '<div class="case-links" data-reveal style="--d:250ms"><button type="button" class="btn btn--acc" data-print data-magnetic>' + esc(u('cv.print')) + ' ' + arrow('down') + '</button>' +
-      (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download>' + esc(u('hero.cv')) + '</a>' : '') + '</div></section>' +
+      (P.cvPdf ? '<a class="btn" href="' + esc(t(P.cvPdf)) + '" download data-magnetic>' + esc(u('cv.download')) + ' ' + arrow('down') + '</a>' : '') + '</div></section>' +
       '<section class="container cv-wrap"><article class="cv" data-reveal="fade">' +
       '<header class="cv__top"><h1 class="cv__name">' + esc(P.name) + '</h1><div class="cv__role">' + esc(t(P.role)) + '</div><div class="cv__contact">' + contacts.join(' · ') + '</div></header>' +
       sec(u('cv.summary'), '<p>' + esc(t(P.headline)) + '</p>') +
