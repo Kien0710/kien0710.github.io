@@ -400,8 +400,8 @@
       return '<div class="cv__item"><div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>' +
         '<ul>' + (e.bullets || []).map(function (b) { return '<li>' + esc(t(b.k)) + ': ' + esc(t(b.v)) + '</li>'; }).join('') + '</ul></div>';
     }).join('');
-    var proj = D.projects.filter(function (p) { return p.type !== 'mobile' || p.role.vi !== 'Cá nhân'; }).map(function (p) {
-      var pts = list(p.solution).slice(0, 3);
+    var proj = D.projects.filter(function (p) { return !p.cvHide && (p.type !== 'mobile' || p.role.vi !== 'Cá nhân'); }).map(function (p) {
+      var pts = list(p.solution).slice(0, 2);
       var link = p.code ? ' · <a href="' + esc(p.code) + '">' + esc(p.code.indexOf('/pulls') > 0 ? 'PR' : 'GitHub') + '</a>' : '';
       return '<div class="cv__item"><div class="cv__row"><b>' + esc(p.title) + '</b><span>' + esc(t(p.duration)) + '</span></div>' +
         '<div class="cv__sub">' + esc(t(p.role)) + ' · ' + esc(p.stack.join(', ')) + link + '</div>' +

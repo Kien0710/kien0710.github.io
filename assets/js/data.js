@@ -25,8 +25,8 @@ window.PORTFOLIO = {
     photo: 'assets/img/avatar.jpg',     // ảnh chân dung ở trang Giới thiệu (để '' nếu không muốn hiện)
     cvPdf: { vi: 'assets/cv/LeHoTrungKien-CV.pdf', en: 'assets/cv/LeHoTrungKien-CV-EN.pdf' },
     bio: {
-      vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu.',
-      en: 'I study Information Technology at Ho Chi Minh City University of Transport. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings.'
+      vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu. Từ kinh nghiệm đó tôi tự viết CineBook, một API đặt vé xem phim bằng ASP.NET Core 8 có chặn bán trùng ghế.',
+      en: 'I study Information Technology at Ho Chi Minh City University of Transport. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings. That experience led to CineBook, a movie ticket booking API I built solo in ASP.NET Core 8 that prevents double-selling seats.'
     },
     statement: {
       vi: 'Tôi viết backend bằng C# và PHP, quen làm theo ticket, mở pull request và để người khác review code.',
@@ -52,6 +52,7 @@ window.PORTFOLIO = {
   githubLanguages: ['C# / .NET', 'PHP', 'TypeScript', 'Kotlin', 'SQL'],
   // Tên/mô tả hiển thị cho repo chưa có description trên GitHub
   githubRepoInfo: {
+    'cinebook-api': { desc: { vi: 'API đặt vé xem phim — ASP.NET Core 8, EF Core, JWT', en: 'Movie ticket booking API — ASP.NET Core 8, EF Core, JWT' } },
     'koipond-management': { desc: { vi: 'Quản lý dịch vụ hồ cá Koi — ASP.NET Core 8 MVC', en: 'Koi pond service management — ASP.NET Core 8 MVC' } },
     'php-chat-app': { desc: { vi: 'Ứng dụng chat PHP/MySQL', en: 'PHP/MySQL chat app' } },
     'life-web': { desc: { vi: 'Quản lý việc và học tiếng Anh — Flask + React', en: 'Tasks and English practice — Flask + React' } },
@@ -63,6 +64,45 @@ window.PORTFOLIO = {
      results / problem / learned / gallery: không bắt buộc, bỏ trống thì không hiện
      cover: ảnh chụp thật; không có thì trang tự vẽ bìa chữ đơn giản */
   projects: [
+    {
+      slug: 'cinebook',
+      users: { vi: 'Khách xem phim đặt vé online; quản lý rạp xếp lịch chiếu', en: 'Moviegoers booking online; cinema managers scheduling showtimes' },
+      // Sau khi deploy trên Render: điền link vào live (ví dụ 'https://cinebook-api.onrender.com') và đổi status
+      status: { vi: 'Có Dockerfile và render.yaml, sẵn sàng deploy lên Render', en: 'Dockerfile and render.yaml ready for Render' },
+      title: 'CineBook API',
+      year: 2026,
+      type: 'backend',
+      role: { vi: 'Cá nhân · Backend', en: 'Solo · Backend' },
+      duration: { vi: 'Dự án cá nhân · 12/2026', en: 'Personal project · Dec 2026' },
+      stack: ['ASP.NET Core 8', 'C#', 'Entity Framework Core', 'SQLite', 'JWT', 'xUnit', 'Docker', 'GitHub Actions'],
+      summary: {
+        vi: 'API đặt vé xem phim: suất chiếu, sơ đồ ghế, đặt và huỷ vé, quản trị xếp lịch. Có Swagger, test tích hợp, CI và một trang demo nhỏ để thử trên trình duyệt.',
+        en: 'A movie ticket booking API: showtimes, seat maps, booking and cancelling, admin scheduling. Ships with Swagger, integration tests, CI and a small demo page to try it in the browser.'
+      },
+      problem: {
+        vi: 'Gần hai năm làm kỹ thuật ở rạp, tôi thấy hai lỗi đặt vé hay gặp: hai khách cùng giữ được một ghế, và lịch chiếu xếp sát nhau không đủ thời gian dọn phòng. Tôi muốn tự viết một API chặn được cả hai ngay từ tầng dữ liệu.',
+        en: 'In almost two years as cinema technical staff, I saw two common booking problems: two customers holding the same seat, and showtimes packed too close to clean the room. I wanted an API that blocks both at the data layer.'
+      },
+      solution: [
+        { vi: 'Mỗi ghế đã bán là một dòng có unique index (suất chiếu, mã ghế). Hai request đặt cùng ghế cùng lúc thì cơ sở dữ liệu chỉ nhận một, request còn lại nhận 409 Conflict.', en: 'Every sold seat is a row with a unique index on (showtime, seat code). When two requests race for one seat, the database accepts one and the other gets 409 Conflict.' },
+        { vi: 'Xếp lịch: một phòng không có hai suất chồng giờ, giữa hai suất phải có ít nhất 15 phút dọn phòng.', en: 'Scheduling: no overlapping showtimes in a room, with at least 15 minutes between them for cleaning.' },
+        { vi: 'JWT với hai vai trò Khách / Admin; mật khẩu băm bằng PasswordHasher; đăng nhập giới hạn 10 lần mỗi phút.', en: 'JWT with Customer / Admin roles; passwords hashed with PasswordHasher; sign-in limited to 10 attempts a minute.' },
+        { vi: 'Logic nghiệp vụ nằm trong service riêng, endpoint chỉ đổi kết quả thành mã HTTP; lỗi trả về theo chuẩn ProblemDetails.', en: 'Business rules live in services; endpoints only map results to HTTP codes; errors follow ProblemDetails.' },
+        { vi: 'Test tích hợp bằng xUnit và WebApplicationFactory trên SQLite thật, chạy lại trên GitHub Actions mỗi lần push.', en: 'Integration tests with xUnit and WebApplicationFactory on a real SQLite database, re-run on GitHub Actions on every push.' }
+      ],
+      results: [
+        { value: '13', label: { vi: 'test tích hợp', en: 'integration tests' } },
+        { value: '1/10', label: { vi: 'request đặt cùng một ghế thành công', en: 'concurrent requests for one seat succeed' } }
+      ],
+      cover: 'assets/img/cinebook-seats.jpg',
+      gallery: [
+        { src: 'assets/img/cinebook-pick.jpg', cap: { vi: 'Chọn phim và suất chiếu (dữ liệu mẫu)', en: 'Picking a movie and showtime (sample data)' } },
+        { src: 'assets/img/cinebook-swagger.jpg', cap: { vi: 'Tài liệu API bằng Swagger', en: 'API docs in Swagger' } }
+      ],
+      live: '',
+      code: 'https://github.com/Kien0710/cinebook-api',
+      hue: 40
+    },
     {
       slug: 'aipso',
       users: { vi: 'Lập trình viên dùng VS Code muốn dựng nhanh một website', en: 'Developers in VS Code who want to scaffold a website quickly' },
@@ -215,6 +255,7 @@ window.PORTFOLIO = {
     },
     {
       slug: 'chat-app',
+      cvHide: true,                    // không đưa vào CV một trang (vẫn hiện trên web)
       users: { vi: 'Người dùng nhắn tin với bạn bè trên web', en: 'People chatting with friends on the web' },
       status: { vi: 'Chưa triển khai online, chạy local bằng PHP + MySQL', en: 'Not deployed; runs locally with PHP + MySQL' },
       title: 'Chat Application',
@@ -323,10 +364,10 @@ window.PORTFOLIO = {
 
   // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án
   skills: [
-    { group: 'Backend', items: [['C# / ASP.NET Core MVC', 'primary'], ['Entity Framework Core', 'secondary'], ['ASP.NET Identity', 'secondary'], ['PHP', 'secondary'], ['REST API', 'secondary'], ['Postman', 'secondary']] },
+    { group: 'Backend', items: [['C# / ASP.NET Core (MVC, Minimal API)', 'primary'], ['Entity Framework Core', 'secondary'], ['ASP.NET Identity / JWT', 'secondary'], ['xUnit', 'secondary'], ['PHP', 'secondary'], ['REST API', 'secondary'], ['Postman', 'secondary']] },
     { group: 'Data & AI', items: [['SQL Server', 'secondary'], ['MySQL', 'secondary'], [{ vi: 'Thiết kế CSDL quan hệ', en: 'Relational database design' }, 'secondary'], ['Python', 'learning'], ['Machine Learning', 'learning']] },
     { group: 'Web & App', items: [['HTML / CSS / JavaScript', 'secondary'], ['TypeScript', 'secondary'], ['Bootstrap', 'secondary'], ['Kotlin', 'learning'], ['Jetpack Compose', 'learning']] },
-    { group: { vi: 'Công cụ & Vận hành', en: 'Tools & Operations' }, items: [['Git / GitHub', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], [{ vi: 'Xử lý sự cố hệ thống', en: 'System troubleshooting' }, 'primary']] }
+    { group: { vi: 'Công cụ & Vận hành', en: 'Tools & Operations' }, items: [['Git / GitHub', 'secondary'], ['GitHub Actions', 'secondary'], ['Docker', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], [{ vi: 'Xử lý sự cố hệ thống', en: 'System troubleshooting' }, 'primary']] }
   ],
 
   uses: [
