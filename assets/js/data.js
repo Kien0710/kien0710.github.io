@@ -321,7 +321,7 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { period: { vi: 'Hiện tại', en: 'Present' }, title: { vi: 'Sinh viên Công nghệ Thông tin', en: 'Information Technology student' }, org: { vi: 'Trường ĐH Giao thông Vận tải TP.HCM (UTH)', en: 'Ho Chi Minh City University of Transport (UTH)' } }
+    { period: { vi: 'Dự kiến tốt nghiệp 06/2027', en: 'Expected graduation Jun 2027' }, title: { vi: 'Sinh viên Công nghệ Thông tin', en: 'Information Technology student' }, org: { vi: 'Trường ĐH Giao thông Vận tải TP.HCM (UTH)', en: 'Ho Chi Minh City University of Transport (UTH)' }, note: 'GPA 3.2/4' }
   ],
 
   /* Chứng chỉ: thêm mỗi chứng chỉ một dòng theo mẫu dưới (bỏ dấu // ở đầu dòng).
@@ -331,10 +331,18 @@ window.PORTFOLIO = {
   certifications: [
     // { title: 'Tên chứng chỉ', issuer: 'Nơi cấp', date: '06/2026', id: '', url: 'https://...' },
     {
-      title: { vi: 'Hoàn thành bài đánh giá năng lực FPT (FPT Talent Assessment)', en: 'FPT Talent Assessment (completed)' },
-      issuer: 'FPT',
+      // Báo cáo gốc (iMocha) không đưa lên web vì có IP, mã thí sinh và dữ liệu giám sát thi; gửi riêng khi nhà tuyển dụng hỏi
+      title: { vi: 'FPT Talent Assessment, Common Skills: 91% (mức Proficient)', en: 'FPT Talent Assessment, Common Skills: 91% (Proficient)' },
+      issuer: 'FPT Software',
       date: '11/2026',
-      url: ''   // lưu file PDF đính kèm trong email vào assets/certs/ rồi ghi: 'assets/certs/fpt-talent-assessment.pdf'
+      url: '',
+      items: [
+        { vi: 'Phát triển ứng dụng (code): 30/30', en: 'Application Development (coding): 30/30' },
+        { vi: 'Cấu trúc dữ liệu: 6/6', en: 'Data Structures: 6/6' },
+        { vi: 'Thuật toán: 4/6', en: 'Algorithms: 4/6' },
+        { vi: 'SQL: 2/2', en: 'SQL Concepts: 2/2' }
+      ],
+      cvItems: 2
     },
     {
       title: { vi: 'Google Cloud: 14 huy hiệu hoàn thành', en: 'Google Cloud: 14 completion badges' },

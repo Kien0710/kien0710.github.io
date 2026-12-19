@@ -415,7 +415,7 @@
       return '<div class="cv__item"><div class="cv__row"><b>' + esc(t(c.title)) + (c.issuer ? ' · ' + esc(t(c.issuer)) : '') + (c.url ? ' · <a href="' + esc(c.url) + '">' + esc(u('about.certView')) + '</a>' : '') + '</b><span>' + esc(t(c.date) || String(c.year || '')) + '</span></div>' + sub + '</div>';
     }).join('');
     var edu = (D.education || []).map(function (e) {
-      return '<div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>';
+      return '<div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + (e.note ? ' · ' + esc(t(e.note)) : '') + '</b><span>' + esc(t(e.period)) + '</span></div>';
     }).join('');
     return '<section class="page-head container cv-head no-print">' +
       '<div class="label" data-reveal><b>CV</b> · ' + esc(P.name) + '</div>' +

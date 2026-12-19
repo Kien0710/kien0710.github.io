@@ -39,7 +39,7 @@ const noscript = `<noscript>
     <p><a href="mailto:${esc(P.email)}">${esc(P.email)}</a>${socials.map(s => ` · <a href="${esc(s.url)}">${esc(s.label)}</a>`).join('')}</p>
     ${sec('Dự án', '<ul>' + D.projects.map(p => `<li><b>${esc(p.title)}</b> (${esc(vi(p.duration))}): ${esc(vi(p.summary))}${p.code ? ` <a href="${esc(p.code)}">Mã nguồn</a>` : ''}</li>`).join('') + '</ul>')}
     ${sec('Kinh nghiệm', '<ul>' + (D.experience || []).map(e => `<li><b>${esc(vi(e.title))}</b>, ${esc(vi(e.org))} (${esc(vi(e.period))})</li>`).join('') + '</ul>')}
-    ${sec('Học vấn', '<ul>' + (D.education || []).map(e => `<li>${esc(vi(e.title))}, ${esc(vi(e.org))}</li>`).join('') + '</ul>')}
+    ${sec('Học vấn', '<ul>' + (D.education || []).map(e => `<li>${esc(vi(e.title))}, ${esc(vi(e.org))}${e.note ? ', ' + esc(vi(e.note)) : ''} (${esc(vi(e.period))})</li>`).join('') + '</ul>')}
     ${(D.certifications || []).length ? sec('Chứng chỉ', '<ul>' + D.certifications.map(c => `<li>${esc(vi(c.title))}${c.issuer ? ', ' + esc(vi(c.issuer)) : ''}${c.date ? ' (' + esc(c.date) + ')' : ''}</li>`).join('') + '</ul>') : ''}
     ${sec('Kỹ năng', '<p>' + (D.skills || []).map(g => `<b>${esc(vi(g.group))}:</b> ${g.items.map(i => esc(vi(i[0]))).join(', ')}`).join('<br>') + '</p>')}
   </div>
