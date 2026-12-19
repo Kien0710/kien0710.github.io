@@ -37,7 +37,6 @@
     queued: false,
     push: false,
     scrollMemo: {},
-    booting: html.classList.contains('is-booting'),
     filter: 'all'
   };
   if (state.lang !== 'vi' && state.lang !== 'en') state.lang = 'vi';
@@ -59,7 +58,6 @@
       palette: { ph: 'Gõ lệnh hoặc tìm kiếm…', go: 'Đi tới', project: 'Dự án', copyEmail: 'Sao chép email', openGh: 'Mở GitHub', openLi: 'Mở LinkedIn', cv: 'Tải CV', theme: 'Đổi giao diện sáng / tối', lang: 'Switch to English', empty: 'Không tìm thấy lệnh', action: 'Lệnh', link: 'Liên kết' },
       cursor: { view: 'Xem', open: 'Mở', copy: 'Sao chép', next: 'Tiếp', drag: 'Kéo' },
       notfound: { title: 'Không tìm thấy trang', back: 'Về trang chủ' },
-      boot: ['Khởi tạo hệ thống', '{y}+ năm kinh nghiệm', '{n} dự án đã ra mắt', '{c}', 'Sẵn sàng'],
       menu: 'Menu', theme: 'Đổi giao diện sáng/tối', langBtn: 'Đổi ngôn ngữ', paletteBtn: 'Mở bảng lệnh', home: 'Trang chủ'
     },
     en: {
@@ -78,7 +76,6 @@
       palette: { ph: 'Type a command or search…', go: 'Go to', project: 'Project', copyEmail: 'Copy email', openGh: 'Open GitHub', openLi: 'Open LinkedIn', cv: 'Download CV', theme: 'Toggle light / dark', lang: 'Chuyển sang Tiếng Việt', empty: 'No matching command', action: 'Action', link: 'Link' },
       cursor: { view: 'View', open: 'Open', copy: 'Copy', next: 'Next', drag: 'Drag' },
       notfound: { title: 'Page not found', back: 'Back home' },
-      boot: ['Initialising system', '{y}+ years of experience', '{n} projects shipped', '{c}', 'Ready'],
       menu: 'Menu', theme: 'Toggle light/dark theme', langBtn: 'Change language', paletteBtn: 'Open command palette', home: 'Home'
     }
   };
@@ -209,7 +206,7 @@
       '<section class="section container">' +
       '<div class="label" data-reveal style="margin-bottom:28px"><b>' + esc(u('teaser.label')) + '</b></div>' +
       '<div class="teaser grid">' +
-      '<div class="teaser__text"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), innerWidth < 700 ? 6 : 3).map(esc)) + '</p></div>' +
+      '<div class="teaser__text"><p class="statement" data-reveal-lines>' + lines(clauses(t(P.statement)).map(esc)) + '</p></div>' +
       '<div class="teaser__side" data-reveal style="--d:200ms">' +
       '<div class="results" style="grid-template-columns:1fr 1fr">' +
       (D.stats && D.stats.length ? D.stats : [{ value: (years || 1) + '+', label: u('teaser.exp') }, { value: String(D.projects.length), label: u('teaser.projects') }]).map(function (s) {
@@ -220,6 +217,12 @@
       '</div></div></section>' + footer();
   }
   // Chia câu thành n dòng cân bằng cho hiệu ứng line-reveal
+  // Câu dài: ngắt theo dấu phẩy để mỗi dòng là một ý; điện thoại thì chia đều nhiều dòng hơn
+  function clauses(str) {
+    if (innerWidth < 700) return wrapWords(str, 6);
+    var parts = String(str).split(/(?<=,)\s+/);
+    return parts.length > 1 && parts.length <= 4 ? parts : wrapWords(str, 3);
+  }
   function wrapWords(str, n) {
     var w = String(str).split(/\s+/), out = [], per = Math.ceil(w.length / n);
     for (var i = 0; i < w.length; i += per) out.push(w.slice(i, i + per).join(' '));
@@ -322,7 +325,7 @@
       '<div class="label" data-reveal><b>' + esc(P.name) + '</b> · ' + esc(t(P.role)) + '</div>' +
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('about.title'))]) + '</h1></section>' +
       '<section class="container"><div class="about-intro grid">' +
-      '<div class="about-intro__statement"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), innerWidth < 700 ? 6 : 3).map(esc)) + '</p></div>' +
+      '<div class="about-intro__statement"><p class="statement" data-reveal-lines>' + lines(clauses(t(P.statement)).map(esc)) + '</p></div>' +
       '<div class="about-intro__bio" data-reveal style="--d:200ms"><p>' + esc(t(P.bio)) + '</p>' +
       (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download data-magnetic>' + esc(u('hero.cv')) + ' ' + arrow('down') + '</a>' : '') + '</div>' +
       '</div></section>' +
@@ -331,8 +334,8 @@
       '<section class="section--tight container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.skills'))]) + '</h2>' +
       '</div>' +
       '<div class="skills">' + (D.skills || []).map(function (g, gi) {
-        return '<div class="skill-group" data-reveal style="--d:' + (gi * 90) + 'ms"><h3>' + esc(g.group) + '</h3><ul>' + g.items.map(function (it) {
-          return '<li class="is-' + it[1] + '"><span>' + esc(it[0]) + '</span>' + (it[1] === 'learning' ? '<span class="tag mono">' + esc(u('about.learning')) + '</span>' : '') + '</li>';
+        return '<div class="skill-group" data-reveal style="--d:' + (gi * 90) + 'ms"><h3>' + esc(t(g.group)) + '</h3><ul>' + g.items.map(function (it) {
+          return '<li class="is-' + it[1] + '"><span>' + esc(t(it[0])) + '</span>' + (it[1] === 'learning' ? '<span class="tag mono">' + esc(u('about.learning')) + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div></section>' +
       '<section class="section container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.edu'))]) + '</h2></div>' +
@@ -400,7 +403,7 @@
         (pts.length > 1 ? '<ul>' + pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(t(p.summary)) + '</p>') + '</div>';
     }).join('');
     var skills = (D.skills || []).map(function (g) {
-      return '<div class="cv__skill"><b>' + esc(g.group) + ':</b> ' + g.items.map(function (it) { return esc(it[0]) + (it[1] === 'learning' ? ' (' + esc(u('cv.learning')) + ')' : ''); }).join(', ') + '</div>';
+      return '<div class="cv__skill"><b>' + esc(t(g.group)) + ':</b> ' + g.items.map(function (it) { return esc(t(it[0])) + (it[1] === 'learning' ? ' (' + esc(u('cv.learning')) + ')' : ''); }).join(', ') + '</div>';
     }).join('');
     var certsCv = (D.certifications || []).filter(function (c) { return c && c.title; }).map(function (c) {
       var sub = c.items && c.items.length ? '<div class="cv__sub">' + c.items.slice(0, c.cvItems || 5).map(t).map(esc).join(', ') + (c.items.length > (c.cvItems || 5) ? '…' : '') + '</div>' : '';
@@ -537,13 +540,6 @@
     try { h1.focus({ preventScroll: true }); } catch (e) { h1.focus(); }
   }
 
-  function typeText(el, text, dur) {
-    el.textContent = '';
-    var i = 0, n = text.length, step = Math.max(12, dur / Math.max(1, n));
-    clearInterval(el._ti);
-    el._ti = setInterval(function () { i++; el.textContent = '→ ' + text.slice(0, i); if (i >= n) clearInterval(el._ti); }, step);
-  }
-
   function updateNav() {
     var base = state.route.name === 'case' ? 'work' : state.route.name;
     $$('[data-route]').forEach(function (a) {
@@ -562,12 +558,10 @@
     viewCleanups.forEach(function (fn) { try { fn(); } catch (e) {} });
     viewCleanups = [];
     if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
-    marquee.el = null; parallaxEls = [];
+    parallaxEls = [];
   }
 
   function enhance(root) {
-    // Hover roll / scramble
-    $$('[data-scramble]', root).forEach(function (el) { el.addEventListener('mouseenter', function () { scramble(el); }); });
     // Copy
     $$('[data-copy]', root).forEach(function (el) { el.addEventListener('click', function () { copy(el.getAttribute('data-copy')); }); });
     // Smooth scroll to section
@@ -584,7 +578,6 @@
     // Magnetic buttons
     if (mqFine.matches && !reduce) $$('[data-magnetic]', root).forEach(magnetic);
     // Marquee
-    var m = $('[data-marquee]', root); if (m) marquee.init(m);
     // Parallax
     parallaxEls = $$('[data-parallax]', root);
     // GitHub
@@ -596,7 +589,7 @@
 
   function revealPage() {
     if (revealObserver) revealObserver.disconnect();
-    var targets = $$('[data-reveal], [data-reveal-lines], [data-count], [data-count-text], .langbar', app);
+    var targets = $$('[data-reveal], [data-reveal-lines], [data-count], [data-count-text]', app);
     if (!('IntersectionObserver' in window)) { targets.forEach(inView); return; }
     revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { inView(en.target); revealObserver.unobserve(en.target); } });
@@ -632,22 +625,6 @@
       el.textContent = m[1] + (to * e).toFixed(dec) + m[3];
       if (k < 1) requestAnimationFrame(f); else el.textContent = str;
     })(start);
-  }
-
-  var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-<>*#';
-  function scramble(el) {
-    if (reduce || el._scr) return;
-    var orig = el.getAttribute('data-orig') || el.textContent; el.setAttribute('data-orig', orig);
-    var frame = 0, total = 16; el._scr = true;
-    (function f() {
-      var out = '';
-      for (var i = 0; i < orig.length; i++) {
-        var ch = orig[i];
-        out += (ch === ' ' || i < (frame / total) * orig.length) ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-      }
-      el.textContent = out;
-      if (++frame <= total) requestAnimationFrame(f); else { el.textContent = orig; el._scr = false; }
-    })();
   }
 
   function applyFilter(f, animate) {
@@ -747,11 +724,9 @@
       var eq = Math.round(100 / D.githubLanguages.length);
       d = Object.assign({}, d, { langs: D.githubLanguages.map(function (l) { return { name: l, share: eq, manual: true }; }) });
     }
-    var st = $('[data-gh-state]', app);
-    if (st) { st.classList.toggle('is-live', d.live); $('span', st).textContent = d.live ? u('stack.live') : u('stack.sample'); }
     var vals = { repos: d.repos, stars: d.stars, followers: d.followers, langs: d.langs.length, since: d.since || '—' };
     var starBox = $('[data-stat="stars"]', app); if (starBox && !(d.stars > 0)) starBox.hidden = true;
-    // Nếu revealPage chưa chạy, nó sẽ tự nhặt các phần tử [data-count]/.langbar mới;
+    // Nếu revealPage chưa chạy, nó sẽ tự nhặt các phần tử [data-count] mới;
     // nếu đã chạy thì đăng ký thêm với observer hiện tại.
     $$('[data-gh]', app).forEach(function (el) {
       var v = vals[el.getAttribute('data-gh')];
@@ -760,10 +735,8 @@
       el.setAttribute('data-count', v);
       if (revealObserver) revealObserver.observe(el);
     });
-    var bar = $('[data-gh-langbar]', app), legend = $('[data-gh-legend]', app);
-    if (bar) bar.innerHTML = d.langs.map(function (l, i) { return '<i style="--c:' + (LANG_COLORS[l.name] || '#888') + ';--w:' + l.share + ';--d:' + (i * 90) + 'ms" title="' + esc(l.name) + ' ' + l.share + '%"></i>'; }).join('');
+    var legend = $('[data-gh-legend]', app);
     if (legend) legend.innerHTML = d.langs.map(function (l) { return '<span class="chip">' + esc(l.name) + '</span>'; }).join('');
-    if (bar) { bar.classList.remove('is-in'); void bar.offsetWidth; if (revealObserver) { revealObserver.unobserve(bar); revealObserver.observe(bar); } }
     var list = $('[data-gh-repos]', app);
     if (list) list.innerHTML = d.recent.map(function (r, i) {
       var ext = /^https?:/.test(r.url);
@@ -775,7 +748,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Cursor + preview + marquee + parallax + header (1 vòng rAF)
+     Cursor + preview + parallax + header (1 vòng rAF)
      ------------------------------------------------------------------ */
   var cursorEl = $('#cursor'), cursorLabel = $('#cursorLabel');
   var previewEl = $('#preview'), previewImg = $('#previewImg');
@@ -825,25 +798,6 @@
   }
   function hidePreview() { pv.on = false; previewEl.classList.remove('is-on'); }
 
-  var marquee = {
-    el: null, x: 0, w: 0, dir: 1, visible: false, io: null,
-    init: function (el) {
-      this.el = el; this.x = 0; this.w = 0; this.visible = false;
-      var self = this;
-      if (this.io) this.io.disconnect();
-      this.io = new IntersectionObserver(function (en) { self.visible = en[0].isIntersecting; });
-      this.io.observe(el);
-      requestAnimationFrame(function () { var first = el.firstElementChild; self.w = first ? first.offsetWidth * 3 : 0; });
-    },
-    tick: function (vel) {
-      if (!this.el || !this.visible || !this.w || reduce) return;
-      if (vel > 0.5) this.dir = 1; else if (vel < -0.5) this.dir = -1;
-      this.x -= (0.6 + Math.min(Math.abs(vel) * 0.35, 14)) * this.dir;
-      if (this.x <= -this.w) this.x += this.w; if (this.x > 0) this.x -= this.w;
-      this.el.style.transform = 'translate3d(' + this.x.toFixed(2) + 'px,0,0)';
-    }
-  };
-
   var parallaxEls = [];
   var header = $('#header');
   var lastY = window.scrollY, vel = 0, lastHeaderY = window.scrollY;
@@ -863,7 +817,6 @@
     // scroll
     var y = window.scrollY, dy = y - lastY; lastY = y;
     vel = lerp(vel, dy, .2);
-    marquee.tick(vel);
     if (Math.abs(y - lastHeaderY) > 6) {
       var menuOpen = !menu.hidden;
       header.classList.toggle('is-hidden', !menuOpen && y > lastHeaderY && y > 240 && !state.busy);
@@ -907,8 +860,8 @@
   }
 
   var clockFmt;
-  try { clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: P.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); }
-  catch (e) { clockFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); }
+  try { clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: P.timezone, hour: '2-digit', minute: '2-digit', hour12: false }); }
+  catch (e) { clockFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false }); }
   function tickClock() {
     var s = clockFmt.format(new Date());
     $$('[data-clock]').forEach(function (el) { el.textContent = s + ' ' + P.tzLabel; });
@@ -949,7 +902,7 @@
     setTimeout(function () { if (!menu.classList.contains('is-open')) menu.hidden = true; }, instant ? 0 : 700);
   }
   menuBtn.addEventListener('click', function () { menuBtn.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu(); });
-  window.addEventListener('resize', function () { if (innerWidth > 820) closeMenu(true); marquee.el && marquee.init(marquee.el); });
+  window.addEventListener('resize', function () { if (innerWidth > 820) closeMenu(true); });
 
   /* ------------------------------------------------------------------
      Command palette
@@ -1059,89 +1012,18 @@
   /* ------------------------------------------------------------------
      Boot sequence
      ------------------------------------------------------------------ */
-  function buildTiles() {
-    var tiles = $('#tiles'), mobile = innerWidth < 700;
-    var c = mobile ? 3 : 6, r = mobile ? 6 : 4;
-    tiles.style.setProperty('--tc', c); tiles.style.setProperty('--tr', r);
-    var s = ''; for (var i = 0; i < c * r; i++) s += '<i></i>';
-    tiles.innerHTML = s;
-    return tiles;
-  }
-
-  function boot() {
-    var pre = $('#preloader');
-    var tiles = buildTiles();
-    var certs = (D.certifications || []).map(function (c) { return c.short || t(c.title); }).join(' · ') || P.stackShort;
-    var L = D.bootFacts && D.bootFacts.length
-      ? [UI[state.lang].boot[0]].concat(D.bootFacts.map(t), [UI[state.lang].boot[4]])
-      : UI[state.lang].boot.map(function (s) { return s.replace('{y}', P.yearsExperience || 1).replace('{n}', D.projects.length).replace('{c}', certs); });
-    $('[data-hud-name]').textContent = P.name.toUpperCase();
-    $('[data-hud-viewport]').textContent = innerWidth + '×' + innerHeight;
-    var dateFmt = new Intl.DateTimeFormat(state.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    var updHud = function () { $('[data-hud-time]').textContent = clockFmt.format(new Date()) + ' ' + P.tzLabel; $('[data-hud-date]').textContent = dateFmt.format(new Date()).toUpperCase(); };
-    updHud(); var hudTimer = setInterval(updHud, 1000);
-    var countEl = $('[data-hud-count]'), barEl = $('[data-hud-bar]'), logEl = $('[data-hud-log]');
-    var fontsReady = false, skip = false, logged = 0;
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fontsReady = true; });
-    setTimeout(function () { fontsReady = true; }, 1200); // không chờ quá lâu nếu mạng chậm
-    var skipFn = function () { skip = true; };
-    pre.addEventListener('click', skipFn);
-    document.addEventListener('keydown', skipFn, { once: true });
-
-    var start = performance.now(), MIN = 650, prog = 0;
-    return new Promise(function (resolve) {
-      (function f(now) {
-        var timeK = clamp((now - start) / MIN, 0, 1);
-        var target = fontsReady ? timeK : Math.min(timeK, .86);
-        if (skip) target = 1;
-        prog = skip ? 1 : lerp(prog, target, .2);
-        if (target === 1 && prog > .995) prog = 1;
-        countEl.textContent = ('00' + Math.floor(prog * 100)).slice(-3);
-        barEl.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
-        var shouldLog = Math.min(L.length, Math.floor(prog * L.length + .2));
-        while (logged < shouldLog) {
-          var li = document.createElement('li');
-          li.textContent = L[logged]; logEl.appendChild(li); logged++;
-        }
-        if (prog < 1) requestAnimationFrame(f); else resolve();
-      })(start);
-    }).then(function () {
-      $('[data-hud-state]').textContent = 'READY';
-      return wait(skip ? 50 : 120);
-    }).then(function () {
-      pre.classList.add('is-leaving');
-      return wait(skip ? 120 : 260);
-    }).then(function () {
-      clearInterval(hudTimer);
-      pre.removeEventListener('click', skipFn);
-      tiles.classList.add('is-running');
-      html.classList.remove('is-booting');
-      sstore('pf-booted', '1');
-      var cells = $$('i', tiles), order = cells.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
-      var anims = cells.map(function (cell, i) {
-        return cell.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 480, delay: order[i] * 12, easing: EASE_IO, fill: 'forwards' });
-      });
-      setTimeout(revealPage, 200);
-      return Promise.all(anims.map(function (a) { return a.finished; }));
-    }).then(function () {
-      tiles.classList.remove('is-running'); tiles.innerHTML = '';
-      state.booting = false;
-    });
-  }
-
   /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   applyStatic();
-  tickClock(); setInterval(tickClock, 1000);
+  tickClock(); setInterval(tickClock, 30000);
   var initial = parse();
   if (location.hash && location.hash.indexOf('#/') !== 0) history.replaceState(null, '', '#/');
   render(initial);
   window.scrollTo(0, 0);
   requestAnimationFrame(loop);
-  if (state.booting) boot();
-  else requestAnimationFrame(function () { revealPage(); });
+  requestAnimationFrame(function () { revealPage(); });
 
   // Hook nhỏ để test tự động
   window.__pf = { state: state, go: go, parse: parse };

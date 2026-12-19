@@ -269,9 +269,9 @@ window.PORTFOLIO = {
   // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án
   skills: [
     { group: 'Backend', items: [['C# / ASP.NET Core MVC', 'primary'], ['Entity Framework Core', 'secondary'], ['ASP.NET Identity', 'secondary'], ['PHP', 'secondary'], ['REST API', 'secondary'], ['Postman', 'secondary']] },
-    { group: 'Data & AI', items: [['SQL Server', 'secondary'], ['MySQL', 'secondary'], ['Thiết kế CSDL quan hệ', 'secondary'], ['Python', 'learning'], ['Machine Learning', 'learning']] },
+    { group: 'Data & AI', items: [['SQL Server', 'secondary'], ['MySQL', 'secondary'], [{ vi: 'Thiết kế CSDL quan hệ', en: 'Relational database design' }, 'secondary'], ['Python', 'learning'], ['Machine Learning', 'learning']] },
     { group: 'Web & App', items: [['HTML / CSS / JavaScript', 'secondary'], ['TypeScript', 'secondary'], ['Bootstrap', 'secondary'], ['Kotlin', 'learning'], ['Jetpack Compose', 'learning']] },
-    { group: 'Công cụ & Vận hành', items: [['Git / GitHub', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], ['Xử lý sự cố hệ thống', 'primary']] }
+    { group: { vi: 'Công cụ & Vận hành', en: 'Tools & Operations' }, items: [['Git / GitHub', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], [{ vi: 'Xử lý sự cố hệ thống', en: 'System troubleshooting' }, 'primary']] }
   ],
 
   uses: [
