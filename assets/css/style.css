@@ -586,3 +586,7 @@ html.is-booting .tiles, .tiles.is-running {
   .cv__item { break-inside: avoid; }
   .cv a { color: #161616; }
 }
+.cert-items { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; margin-top: 14px; font-size: 14px; color: var(--fg-2); }
+.cert-items li { position: relative; padding-left: 14px; }
+.cert-items li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--acc); }
+@media (max-width: 900px) { .cert-items { grid-column: 1 / -1; grid-template-columns: 1fr; } }

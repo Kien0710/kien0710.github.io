@@ -248,6 +248,29 @@ window.PORTFOLIO = {
       date: '11/2026',
       url: ''   // lưu file PDF đính kèm trong email vào assets/certs/ rồi ghi: 'assets/certs/fpt-talent-assessment.pdf'
     },
+    {
+      title: { vi: 'Google Cloud: 14 huy hiệu hoàn thành', en: 'Google Cloud: 14 completion badges' },
+      issuer: 'Google Skills (Cloud Skills Boost)',
+      date: '03–04/2024',
+      url: '',   // bật "Make profile public" trên Google Skills rồi dán link public_profiles vào đây
+      items: [
+        'Build Infrastructure with Terraform on Google Cloud',
+        'Manage Kubernetes in Google Cloud',
+        'Monitor and Manage Google Cloud Resources',
+        'Build LookML Objects in Looker',
+        'Generative AI Explorer',
+        'Baseline: Data, ML, AI',
+        'Baseline: Infrastructure',
+        'Intro to ML: Image Processing',
+        'Intro to ML: Language Processing',
+        'Analyze Sentiment with Natural Language API',
+        'Analyze Images with the Cloud Vision API',
+        'Analyze Speech and Language with Google APIs',
+        'Classify Images with TensorFlow on Google Cloud',
+        'Detect Manufacturing Defects Using Visual Inspection AI'
+      ],
+      cvItems: 5   // số huy hiệu đầu tiên ghi trong CV
+    },
   ],
 
   // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án

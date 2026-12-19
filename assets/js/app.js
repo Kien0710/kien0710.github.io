@@ -307,7 +307,8 @@
         if (c.url) meta.push('<a class="link-u" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(u('about.certView')) + ' ↗</a>');
         return '<div class="tl-row cert-row" data-reveal style="--d:' + (i * 80) + 'ms"><span class="tl-row__period">' + esc(t(c.date) || String(c.year || '')) + '</span>' +
           '<span class="tl-row__title">' + esc(t(c.title)) + '</span><span class="tl-row__org">' + esc(t(c.issuer) || '') + '</span>' +
-          '<span class="tl-row__note">' + meta.join(' · ') + '</span></div>';
+          '<span class="tl-row__note">' + meta.join(' · ') + '</span>' +
+          (c.items && c.items.length ? '<ul class="cert-items">' + c.items.map(function (x) { return '<li>' + esc(t(x)) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
       }).join('');
     }
     return '<section class="page-head container">' +
@@ -395,7 +396,8 @@
       return '<div class="cv__skill"><b>' + esc(g.group) + ':</b> ' + g.items.map(function (it) { return esc(it[0]) + (it[1] === 'learning' ? ' (' + esc(u('cv.learning')) + ')' : ''); }).join(', ') + '</div>';
     }).join('');
     var certsCv = (D.certifications || []).filter(function (c) { return c && c.title; }).map(function (c) {
-      return '<div class="cv__row"><b>' + esc(t(c.title)) + (c.issuer ? ' · ' + esc(t(c.issuer)) : '') + (c.url ? ' · <a href="' + esc(c.url) + '">' + esc(u('about.certView')) + '</a>' : '') + '</b><span>' + esc(t(c.date) || String(c.year || '')) + '</span></div>';
+      var sub = c.items && c.items.length ? '<div class="cv__sub">' + c.items.slice(0, c.cvItems || 5).map(t).map(esc).join(', ') + (c.items.length > (c.cvItems || 5) ? '…' : '') + '</div>' : '';
+      return '<div class="cv__item"><div class="cv__row"><b>' + esc(t(c.title)) + (c.issuer ? ' · ' + esc(t(c.issuer)) : '') + (c.url ? ' · <a href="' + esc(c.url) + '">' + esc(u('about.certView')) + '</a>' : '') + '</b><span>' + esc(t(c.date) || String(c.year || '')) + '</span></div>' + sub + '</div>';
     }).join('');
     var edu = (D.education || []).map(function (e) {
       return '<div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>';
