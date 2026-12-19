@@ -242,6 +242,12 @@ window.PORTFOLIO = {
      Để trống [] thì mục Chứng chỉ tự ẩn. */
   certifications: [
     // { title: 'Tên chứng chỉ', issuer: 'Nơi cấp', date: '06/2026', id: '', url: 'https://...' },
+    {
+      title: { vi: 'Hoàn thành bài đánh giá năng lực FPT (FPT Talent Assessment)', en: 'FPT Talent Assessment (completed)' },
+      issuer: 'FPT',
+      date: '11/2026',
+      url: ''   // lưu file PDF đính kèm trong email vào assets/certs/ rồi ghi: 'assets/certs/fpt-talent-assessment.pdf'
+    },
   ],
 
   // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án
