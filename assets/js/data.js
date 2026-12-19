@@ -16,8 +16,8 @@ window.PORTFOLIO = {
     location: { vi: 'TP. Hồ Chí Minh', en: 'Ho Chi Minh City' },
     timezone: 'Asia/Ho_Chi_Minh',
     tzLabel: 'GMT+7',
-    available: false,                  // true = chấm xanh "Đang tìm việc"
-    availability: { vi: 'Sinh viên IT · Đang học', en: 'IT student · Studying' },
+    available: true,                   // true = chấm xanh "Đang tìm việc"
+    availability: { vi: 'Đang tìm thực tập Backend', en: 'Open to backend internships' },
     stackShort: 'C# · ASP.NET Core · PHP · SQL · Kotlin',
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
