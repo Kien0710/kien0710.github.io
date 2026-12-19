@@ -590,3 +590,10 @@ html.is-booting .tiles, .tiles.is-running {
 .cert-items li { position: relative; padding-left: 14px; }
 .cert-items li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--acc); }
 @media (max-width: 900px) { .cert-items { grid-column: 1 / -1; grid-template-columns: 1fr; } }
+
+/* ===== Footer contact (thay cho marquee) ===== */
+.footer__contact { border-top: 1px solid var(--line); padding-top: 56px; padding-bottom: 56px; display: grid; gap: 22px; }
+.footer__mail { font-size: clamp(30px, 5.4vw, 84px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; word-break: break-word; width: fit-content; transition: color var(--t-ui); }
+.footer__mail:hover { color: var(--acc); }
+.footer__links { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer__bottom { border-top: 1px solid var(--line); }

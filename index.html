@@ -26,7 +26,6 @@
       var th = localStorage.getItem('pf-theme');
       if (th) document.documentElement.setAttribute('data-theme', th);
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!sessionStorage.getItem('pf-booted') && !reduce) document.documentElement.classList.add('is-booting');
     } catch (e) {}
     document.documentElement.classList.add('js');
   })();
@@ -35,24 +34,6 @@
 <body>
 <a class="skip-link" href="#app">Bỏ qua tới nội dung</a>
 
-<!-- ===== Preloader / boot HUD ===== -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="hud">
-    <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
-    <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
-    <div class="hud__item hud__item--tl mono">SYS 01 · <span data-hud-name></span></div>
-    <div class="hud__item hud__item--tr mono"><span class="rec-dot"></span> <span data-hud-state>BOOT</span></div>
-    <div class="hud__item hud__item--ml mono">UTF-8<br>60FPS<br>V2026.12</div>
-    <div class="hud__item hud__item--mr mono" data-hud-viewport>1920×1080</div>
-    <div class="hud__item hud__item--bl mono"><span data-hud-date></span></div>
-    <div class="hud__item hud__item--br mono"><span data-hud-time></span></div>
-    <div class="hud__center">
-      <div class="hud__count mono"><span data-hud-count>000</span><small>%</small></div>
-      <div class="hud__bar"><i data-hud-bar></i></div>
-      <ul class="hud__log mono" data-hud-log></ul>
-    </div>
-  </div>
-</div>
 <div class="tiles" id="tiles" aria-hidden="true"></div>
 
 <!-- ===== Cursor ===== -->
@@ -74,10 +55,8 @@
   </nav>
   <div class="header__tools">
     <span class="status mono" id="status"><i class="status__dot"></i><span data-i18n-profile="availability"></span></span>
-    <span class="clock mono" id="clock" aria-label="Giờ địa phương"></span>
     <button class="tool mono" id="langBtn" type="button" aria-label="Đổi ngôn ngữ">EN</button>
     <button class="tool tool--icon" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><span class="theme-ico"></span></button>
-    <button class="tool mono kbd-btn" id="paletteBtn" type="button" aria-label="Mở bảng lệnh"><kbd>Ctrl</kbd><kbd>K</kbd></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
@@ -109,7 +88,6 @@
 <!-- ===== Overlays ===== -->
 <div class="preview" id="preview" aria-hidden="true"><div class="preview__inner"><img alt="" id="previewImg"></div></div>
 <div class="curtain" id="curtain" aria-hidden="true"><span class="curtain__label mono" id="curtainLabel"></span></div>
-<div class="scroll-hud mono" id="scrollHud" aria-hidden="true">↓ <span>000</span>%</div>
 
 <div class="palette" id="palette" hidden>
   <div class="palette__backdrop" data-close></div>

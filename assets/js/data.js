@@ -18,7 +18,7 @@ window.PORTFOLIO = {
     tzLabel: 'GMT+7',
     available: true,                   // true = chấm xanh "Đang tìm việc"
     availability: { vi: 'Đang tìm thực tập Backend', en: 'Open to backend internships' },
-    stackShort: 'C# · ASP.NET Core · PHP · SQL · Kotlin',
+    stackShort: 'C# · ASP.NET Core · PHP · SQL Server · MySQL',
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
     bio: {
@@ -35,13 +35,6 @@ window.PORTFOLIO = {
   stats: [
     { value: '17', label: { vi: 'pull request ở AIPSO và Eyewear', en: 'pull requests in AIPSO and Eyewear' } },
     { value: '20', label: { vi: 'tháng làm kỹ thuật ở Lotte Cinema', en: 'months of technical work at Lotte Cinema' } }
-  ],
-
-  // Các dòng log ở màn hình khởi động (preloader)
-  bootFacts: [
-    { vi: 'Backend · ASP.NET Core', en: 'Backend · ASP.NET Core' },
-    { vi: 'AIPSO · Eyewear API · KoiPond', en: 'AIPSO · Eyewear API · KoiPond' },
-    { vi: 'Kỹ thuật viên @ Lotte Cinema', en: 'Technician @ Lotte Cinema' }
   ],
 
   socials: [

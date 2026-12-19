@@ -44,18 +44,18 @@
 
   var UI = {
     vi: {
-      nav: { home: 'Trang chủ', work: 'Dự án', about: 'Giới thiệu', stack: 'Stack', cv: 'CV', contact: 'Liên hệ' },
+      nav: { home: 'Trang chủ', work: 'Dự án', about: 'Giới thiệu', stack: 'GitHub', cv: 'CV', contact: 'Liên hệ' },
       skip: 'Bỏ qua tới nội dung',
-      hero: { kicker: 'Portfolio — 2026', viewWork: 'Xem dự án', cv: 'Tải CV', viewCv: 'Xem CV', role: 'Vai trò', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
+      hero: { kicker: 'Portfolio', viewWork: 'Xem dự án', cv: 'Tải CV', viewCv: 'Xem CV', role: 'Định hướng', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
       work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
       kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
       about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', certView: 'Xem chứng chỉ', certId: 'Mã', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
-      stack: { title: 'Stack', gh: 'GitHub', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Tỉ lệ ngôn ngữ' },
+      stack: { title: 'GitHub', gh: 'Tổng quan', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Ngôn ngữ đã dùng trong repo' },
       contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
       cv: { print: 'In / Lưu PDF', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
-      footer: { cta: 'Liên hệ', built: 'Viết tay bằng HTML · CSS · JS — 0 framework', top: 'Lên đầu trang' },
+      footer: { cta: 'Liên hệ', built: 'Tự viết bằng HTML, CSS, JavaScript', source: 'Mã nguồn', top: 'Lên đầu trang' },
       palette: { ph: 'Gõ lệnh hoặc tìm kiếm…', go: 'Đi tới', project: 'Dự án', copyEmail: 'Sao chép email', openGh: 'Mở GitHub', openLi: 'Mở LinkedIn', cv: 'Tải CV', theme: 'Đổi giao diện sáng / tối', lang: 'Switch to English', empty: 'Không tìm thấy lệnh', action: 'Lệnh', link: 'Liên kết' },
       cursor: { view: 'Xem', open: 'Mở', copy: 'Sao chép', next: 'Tiếp', drag: 'Kéo' },
       notfound: { title: 'Không tìm thấy trang', back: 'Về trang chủ' },
@@ -63,18 +63,18 @@
       menu: 'Menu', theme: 'Đổi giao diện sáng/tối', langBtn: 'Đổi ngôn ngữ', paletteBtn: 'Mở bảng lệnh', home: 'Trang chủ'
     },
     en: {
-      nav: { home: 'Home', work: 'Work', about: 'About', stack: 'Stack', cv: 'CV', contact: 'Contact' },
+      nav: { home: 'Home', work: 'Work', about: 'About', stack: 'GitHub', cv: 'CV', contact: 'Contact' },
       skip: 'Skip to content',
-      hero: { kicker: 'Portfolio — 2026', viewWork: 'View work', cv: 'Download CV', viewCv: 'View CV', role: 'Role', loc: 'Based in', stack: 'Stack', status: 'Status' },
+      hero: { kicker: 'Portfolio', viewWork: 'View work', cv: 'Download CV', viewCv: 'View CV', role: 'Focus', loc: 'Based in', stack: 'Stack', status: 'Status' },
       work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
       kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
       about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', certView: 'View credential', certId: 'ID', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
-      stack: { title: 'Stack', gh: 'GitHub', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Language share' },
+      stack: { title: 'GitHub', gh: 'Overview', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Languages used in my repos' },
       contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
       cv: { print: 'Print / Save PDF', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
-      footer: { cta: 'Get in touch', built: 'Hand-written HTML · CSS · JS — 0 frameworks', top: 'Back to top' },
+      footer: { cta: 'Get in touch', built: 'Built by hand with HTML, CSS, JavaScript', source: 'Source', top: 'Back to top' },
       palette: { ph: 'Type a command or search…', go: 'Go to', project: 'Project', copyEmail: 'Copy email', openGh: 'Open GitHub', openLi: 'Open LinkedIn', cv: 'Download CV', theme: 'Toggle light / dark', lang: 'Chuyển sang Tiếng Việt', empty: 'No matching command', action: 'Action', link: 'Link' },
       cursor: { view: 'View', open: 'Open', copy: 'Copy', next: 'Next', drag: 'Drag' },
       notfound: { title: 'Page not found', back: 'Back home' },
@@ -156,19 +156,26 @@
   }
 
   function footer() {
+    var gh = social('github'), li = social('linkedin');
+    var links = [];
+    links.push('<a class="btn" href="#/cv">' + esc(u('hero.viewCv')) + ' →</a>');
+    if (li) links.push('<a class="btn" href="' + esc(li.url) + '" target="_blank" rel="noopener">LinkedIn ↗</a>');
+    if (gh) links.push('<a class="btn" href="' + esc(gh.url) + '" target="_blank" rel="noopener">GitHub ↗</a>');
     var onContact = state.route && state.route.name === 'contact';
-    var href = onContact ? 'mailto:' + esc(P.email) : '#/contact';
-    var word = esc(u('footer.cta'));
-    var items = ''; for (var i = 0; i < 6; i++) items += '<span>' + word + '</span>';
-    return '<footer class="footer">' +
-      '<a class="footer__cta" href="' + href + '" data-cursor="open" aria-label="' + word + '"><div class="marquee" data-marquee aria-hidden="true">' + items + '</div></a>' +
+    return '<footer class="footer">' + (onContact ? '' :
+      '<section class="footer__contact container">' +
+      '<div class="label"><b>' + esc(u('footer.cta')) + '</b>' + (P.available ? ' · <span class="acc">●</span> ' + esc(t(P.availability)) : '') + '</div>' +
+      '<a class="footer__mail" href="mailto:' + esc(P.email) + '" data-cursor="open">' + esc(P.email) + '</a>' +
+      '<div class="footer__links">' + links.join('') + '</div>' +
+      '</section>') +
       '<div class="footer__bottom grid container mono mute">' +
       '<span>© ' + new Date().getFullYear() + ' ' + esc(P.name) + '</span>' +
-      '<span>' + esc(u('footer.built')) + '</span>' +
+      '<span>' + esc(u('footer.built')) + ' · <a class="link-u" href="https://github.com/' + esc(D.githubUser) + '/' + esc(D.githubUser.toLowerCase()) + '.github.io" target="_blank" rel="noopener">' + esc(u('footer.source')) + '</a></span>' +
       '<span class="footer__socials">' + socials.map(function (s) { return '<a class="link-u" href="' + esc(s.url) + '"' + (isExternal(s.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(s.label) + '</a>'; }).join('') + '</span>' +
       '<span><button type="button" class="link-u mono" data-top>' + esc(u('footer.top')) + ' ↑</button></span>' +
       '</div></footer>';
   }
+
 
   function viewHome() {
     var nm = P.nameLines && P.nameLines.length ? P.nameLines : splitName(P.name);
@@ -178,7 +185,7 @@
     return '' +
       '<section class="hero container" data-reveal-lines>' +
       '<div class="hero__top grid">' +
-      '<div class="hero__kicker label" data-reveal style="--d:300ms"><span data-scramble>' + esc(u('hero.kicker')) + '</span></div>' +
+      '<div class="hero__kicker label" data-reveal style="--d:300ms"><span>' + esc(u('hero.kicker')) + '</span></div>' +
       '<dl class="meta" data-reveal style="--d:450ms">' +
       '<dt>' + esc(u('hero.role')) + '</dt><dd class="meta__role">' + esc(t(P.role)) + '</dd>' +
       '<dt>' + esc(u('hero.loc')) + '</dt><dd>' + esc(t(P.location)) + ' · ' + esc(P.tzLabel) + '</dd>' +
@@ -202,7 +209,7 @@
       '<section class="section container">' +
       '<div class="label" data-reveal style="margin-bottom:28px"><b>' + esc(u('teaser.label')) + '</b></div>' +
       '<div class="teaser grid">' +
-      '<div class="teaser__text"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), 3).map(esc)) + '</p></div>' +
+      '<div class="teaser__text"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), innerWidth < 700 ? 6 : 3).map(esc)) + '</p></div>' +
       '<div class="teaser__side" data-reveal style="--d:200ms">' +
       '<div class="results" style="grid-template-columns:1fr 1fr">' +
       (D.stats && D.stats.length ? D.stats : [{ value: (years || 1) + '+', label: u('teaser.exp') }, { value: String(D.projects.length), label: u('teaser.projects') }]).map(function (s) {
@@ -315,7 +322,7 @@
       '<div class="label" data-reveal><b>' + esc(P.name) + '</b> · ' + esc(t(P.role)) + '</div>' +
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('about.title'))]) + '</h1></section>' +
       '<section class="container"><div class="about-intro grid">' +
-      '<div class="about-intro__statement"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), 3).map(esc)) + '</p></div>' +
+      '<div class="about-intro__statement"><p class="statement" data-reveal-lines>' + lines(wrapWords(t(P.statement), innerWidth < 700 ? 6 : 3).map(esc)) + '</p></div>' +
       '<div class="about-intro__bio" data-reveal style="--d:200ms"><p>' + esc(t(P.bio)) + '</p>' +
       (P.cv ? '<a class="btn" href="' + esc(P.cv) + '" download data-magnetic>' + esc(u('hero.cv')) + ' ' + arrow('down') + '</a>' : '') + '</div>' +
       '</div></section>' +
@@ -337,16 +344,16 @@
   function viewStack() {
     var gh = social('github');
     return '<section class="page-head container">' +
-      '<div class="label" data-reveal><b>GitHub</b> · Tools</div>' +
+      '<div class="label" data-reveal><b>GitHub</b> · ' + esc(u('stack.uses')) + '</div>' +
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('stack.title'))]) + '</h1></section>' +
       '<section class="container" id="gh">' +
       '<div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('stack.gh'))]) + '</h2>' +
-      '<span class="label gh-state" data-gh-state data-reveal><i></i><span>' + esc(u('stack.loading')) + '</span></span></div>' +
+      '</div>' +
       '<div class="stats">' +
       ['repos', 'langs', 'since', 'stars'].map(function (k, i) {
         return '<div class="stat" data-stat="' + k + '" data-reveal style="--d:' + (i * 80) + 'ms"><div class="stat__v"><span class="skeleton" data-gh="' + k + '">00</span></div><div class="label" style="margin-top:8px">' + esc(u('stack.' + k)) + '</div></div>';
       }).join('') + '</div>' +
-      '<div style="margin-top:56px" data-reveal><div class="label">' + esc(u('stack.langShare')) + '</div><div class="langbar" data-gh-langbar></div><div class="legend label" data-gh-legend></div></div>' +
+      '<div style="margin-top:56px" data-reveal><div class="label">' + esc(u('stack.langShare')) + '</div><div class="chips" data-gh-legend style="margin-top:16px"></div></div>' +
       '<div style="margin-top:56px"><div class="s-head"><span class="label"><b>' + esc(u('stack.recent')) + '</b></span>' +
       (gh ? '<a class="label link-u" href="' + esc(gh.url) + '" target="_blank" rel="noopener">' + esc(u('stack.profile')) + ' ↗</a>' : '') + '</div>' +
       '<div data-gh-repos>' + [0, 1, 2, 3].map(function () { return '<div class="repo"><span class="repo__name"><span class="skeleton">repository-name</span></span><span class="repo__desc"><span class="skeleton">description of repository</span></span></div>'; }).join('') + '</div>' +
@@ -496,7 +503,7 @@
     var curtain = $('#curtain'), label = $('#curtainLabel');
     curtain.getAnimations().forEach(function (a) { a.cancel(); });
     curtain.classList.add('is-active');
-    typeText(label, '~' + (r.name === 'home' ? '/' : r.path), 260);
+    label.textContent = titleFor(r).split(' — ')[0];
     var aIn = curtain.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: 560, easing: EASE_IO, fill: 'forwards' });
     app.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-6vh)', opacity: .4 }], { duration: 560, easing: EASE_IO });
 
@@ -717,7 +724,7 @@
       if (!res[0].ok || !res[1].ok) throw new Error('gh');
       return Promise.all([res[0].json(), res[1].json()]);
     }).then(function (j) {
-      var userJ = j[0], repos = j[1].filter(function (r) { return !r.fork; });
+      var userJ = j[0], repos = j[1].filter(function (r) { return !r.fork && !r.archived && r.name.toLowerCase() !== String(D.githubUser).toLowerCase(); });
       var stars = 0, lc = {}, total = 0;
       repos.forEach(function (r) { stars += r.stargazers_count; if (r.language) { lc[r.language] = (lc[r.language] || 0) + 1; total++; } });
       var langs = Object.keys(lc).sort(function (a, b) { return lc[b] - lc[a]; }).slice(0, 6).map(function (l) { return { name: l, share: Math.round(lc[l] / total * 100) }; });
@@ -755,14 +762,14 @@
     });
     var bar = $('[data-gh-langbar]', app), legend = $('[data-gh-legend]', app);
     if (bar) bar.innerHTML = d.langs.map(function (l, i) { return '<i style="--c:' + (LANG_COLORS[l.name] || '#888') + ';--w:' + l.share + ';--d:' + (i * 90) + 'ms" title="' + esc(l.name) + ' ' + l.share + '%"></i>'; }).join('');
-    if (legend) legend.innerHTML = d.langs.map(function (l) { return '<span><span class="repo__lang"><i style="--c:' + (LANG_COLORS[l.name] || '#888') + '"></i></span>' + esc(l.name) + (l.manual ? '' : ' ' + l.share + '%') + '</span>'; }).join('');
+    if (legend) legend.innerHTML = d.langs.map(function (l) { return '<span class="chip">' + esc(l.name) + '</span>'; }).join('');
     if (bar) { bar.classList.remove('is-in'); void bar.offsetWidth; if (revealObserver) { revealObserver.unobserve(bar); revealObserver.observe(bar); } }
     var list = $('[data-gh-repos]', app);
     if (list) list.innerHTML = d.recent.map(function (r, i) {
       var ext = /^https?:/.test(r.url);
       return '<a class="repo" href="' + esc(r.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-cursor="open" data-reveal style="--d:' + (i * 60) + 'ms">' +
         '<span class="repo__name">' + esc(r.name) + '</span><span class="repo__desc">' + esc(r.desc) + '</span>' +
-        '<span class="repo__lang"><i style="--c:' + (LANG_COLORS[r.lang] || '#888') + '"></i>' + esc(r.lang) + '</span><span class="repo__stars">★ ' + r.stars + '</span></a>';
+        '<span class="repo__lang"><i style="--c:' + (LANG_COLORS[r.lang] || '#888') + '"></i>' + esc(r.lang) + '</span></a>';
     }).join('');
     if (list && revealObserver) $$('[data-reveal]', list).forEach(function (el) { revealObserver.observe(el); });
   }
@@ -838,7 +845,7 @@
   };
 
   var parallaxEls = [];
-  var header = $('#header'), scrollHud = $('#scrollHud'), hudNum = $('span', scrollHud);
+  var header = $('#header');
   var lastY = window.scrollY, vel = 0, lastHeaderY = window.scrollY;
   function updateHeaderNow() { lastY = lastHeaderY = window.scrollY; header.classList.remove('is-hidden'); header.classList.toggle('is-scrolled', lastY > 10); }
 
@@ -865,11 +872,6 @@
     // Desktop: đưa chuột lên mép trên → hiện lại header
     if (useCursor && mouse.seen && mouse.y < 72 && header.classList.contains('is-hidden')) header.classList.remove('is-hidden');
     header.classList.toggle('is-scrolled', y > 10);
-    var max = document.documentElement.scrollHeight - innerHeight;
-    var pct = max > 0 ? Math.round(clamp(y / max, 0, 1) * 100) : 0;
-    scrollHud.classList.toggle('is-off', !!(marquee.el && marquee.visible));
-    var txt = ('00' + pct).slice(-3);
-    if (hudNum.textContent !== txt) hudNum.textContent = txt;
     for (var i = 0; i < parallaxEls.length; i++) {
       var el = parallaxEls[i], r = el.parentNode.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) continue;
@@ -896,14 +898,12 @@
     $('#langBtn').textContent = state.lang === 'vi' ? 'EN' : 'VI';
     $('#langBtn').setAttribute('aria-label', u('langBtn'));
     $('#themeBtn').setAttribute('aria-label', u('theme'));
-    $('#paletteBtn').setAttribute('aria-label', u('paletteBtn'));
     $('#menuBtn').setAttribute('aria-label', u('menu'));
     $('.logo').setAttribute('aria-label', u('home'));
     $('.skip-link').textContent = u('skip');
     $('#paletteInput').setAttribute('placeholder', u('palette.ph'));
     $('#mobileSocials').innerHTML = socials.map(function (s) { return '<a href="' + esc(s.url) + '"' + (isExternal(s.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(s.label) + '</a>'; }).join('');
     var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
-    $('#paletteBtn').innerHTML = '<kbd>' + (isMac ? '⌘' : 'Ctrl') + '</kbd><kbd>K</kbd>';
   }
 
   var clockFmt;
@@ -911,7 +911,6 @@
   catch (e) { clockFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); }
   function tickClock() {
     var s = clockFmt.format(new Date());
-    $('#clock').textContent = s + ' ' + P.tzLabel;
     $$('[data-clock]').forEach(function (el) { el.textContent = s + ' ' + P.tzLabel; });
   }
 
@@ -1029,7 +1028,6 @@
     var i = +li.getAttribute('data-i'); if (i !== palSel) { palSel = i; moveSel(0); }
   });
   pal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closePalette(); });
-  $('#paletteBtn').addEventListener('click', openPalette);
 
   /* ------------------------------------------------------------------
      Global events
