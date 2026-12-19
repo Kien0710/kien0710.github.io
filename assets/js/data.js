@@ -1,7 +1,6 @@
 /* =====================================================================
    PORTFOLIO DATA — chỉ cần sửa file này để thay thông tin của bạn.
    Mỗi chuỗi song ngữ có dạng { vi: '...', en: '...' }.
-   Các chỗ đánh dấu  // TODO  là thông tin mình chưa biết — hãy kiểm tra lại.
    ===================================================================== */
 window.PORTFOLIO = {
   defaultLang: 'vi',                   // 'vi' | 'en' — ngôn ngữ mặc định khi khách vào lần đầu
@@ -231,7 +230,7 @@ window.PORTFOLIO = {
 
   experience: [
     {
-      period: { vi: '20?? — 20??', en: '20?? — 20??' },                       // TODO: thời gian làm ở Lotte
+      period: { vi: '07/2024 — 03/2026', en: 'Jul 2024 — Mar 2026' },
       title: { vi: 'Nhân viên kỹ thuật', en: 'Technical Staff' },
       org: 'Lotte Cinema',
       note: { vi: 'Vận hành hệ thống trình chiếu, âm thanh và kỹ thuật sự kiện.', en: 'Ran projection, sound and event technical systems.' },
@@ -246,7 +245,7 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { period: { vi: '20?? — Nay', en: '20?? — Now' }, title: { vi: 'Sinh viên Công nghệ Thông tin', en: 'Information Technology student' }, org: { vi: '(Tên trường)', en: '(University)' } } // TODO
+    { period: { vi: 'Hiện tại', en: 'Present' }, title: { vi: 'Sinh viên Công nghệ Thông tin', en: 'Information Technology student' }, org: { vi: 'Trường ĐH Giao thông Vận tải TP.HCM (UTH)', en: 'Ho Chi Minh City University of Transport (UTH)' } }
   ],
 
   certifications: [],
