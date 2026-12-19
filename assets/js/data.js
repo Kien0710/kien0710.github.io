@@ -160,6 +160,11 @@ window.PORTFOLIO = {
         { value: '33', label: { vi: 'API endpoint', en: 'API endpoints' } },
         { value: '7', label: { vi: 'bảng SQLite', en: 'SQLite tables' } }
       ],
+      cover: 'assets/img/lifeweb-today.jpg',
+      gallery: [
+        { src: 'assets/img/lifeweb-vocab.jpg', cap: { vi: 'Ôn thẻ từ vựng theo lịch lặp lại (dữ liệu mẫu)', en: 'Spaced-repetition flashcard review (sample data)' } },
+        { src: 'assets/img/lifeweb-diary.jpg', cap: { vi: 'Nhật ký tiếng Anh và góp ý lỗi tự động (dữ liệu mẫu)', en: 'English diary with automatic feedback (sample data)' } }
+      ],
       live: '',
       code: 'https://github.com/Kien0710/life-web',
       hue: 152
