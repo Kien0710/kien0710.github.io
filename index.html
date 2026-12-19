@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio — Full-stack Developer</title>
+<meta name="description" content="Portfolio của một Full-stack Developer: dự án, kinh nghiệm, kỹ năng, GitHub và thông tin liên hệ.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio — Full-stack Developer">
+<meta property="og:description" content="Dự án, kinh nghiệm, kỹ năng và liên hệ.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%233dff8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* Áp theme & trạng thái boot trước khi vẽ để tránh nháy */
+  (function () {
+    try {
+      var th = localStorage.getItem('pf-theme');
+      if (th) document.documentElement.setAttribute('data-theme', th);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!sessionStorage.getItem('pf-booted') && !reduce) document.documentElement.classList.add('is-booting');
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#app">Bỏ qua tới nội dung</a>
+
+<!-- ===== Preloader / boot HUD ===== -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="hud">
+    <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
+    <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
+    <div class="hud__item hud__item--tl mono">SYS 01 · <span data-hud-name></span></div>
+    <div class="hud__item hud__item--tr mono"><span class="rec-dot"></span> <span data-hud-state>BOOT</span></div>
+    <div class="hud__item hud__item--ml mono">UTF-8<br>60FPS<br>V2026.12</div>
+    <div class="hud__item hud__item--mr mono" data-hud-viewport>1920×1080</div>
+    <div class="hud__item hud__item--bl mono"><span data-hud-date></span></div>
+    <div class="hud__item hud__item--br mono"><span data-hud-time></span></div>
+    <div class="hud__center">
+      <div class="hud__count mono"><span data-hud-count>000</span><small>%</small></div>
+      <div class="hud__bar"><i data-hud-bar></i></div>
+      <ul class="hud__log mono" data-hud-log></ul>
+    </div>
+  </div>
+</div>
+<div class="tiles" id="tiles" aria-hidden="true"></div>
+
+<!-- ===== Cursor ===== -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="header">
+  <a class="logo" href="#/" data-cursor="hover" aria-label="Trang chủ">
+    <span class="logo__mark"></span><span class="logo__text" data-profile="shortName"></span>
+  </a>
+  <nav class="nav" aria-label="Chính">
+    <ul>
+      <li><a class="nav__link roll" href="#/work" data-route="work" data-i18n="nav.work"></a></li>
+      <li><a class="nav__link roll" href="#/about" data-route="about" data-i18n="nav.about"></a></li>
+      <li><a class="nav__link roll" href="#/stack" data-route="stack" data-i18n="nav.stack"></a></li>
+      <li><a class="nav__link roll" href="#/contact" data-route="contact" data-i18n="nav.contact"></a></li>
+    </ul>
+  </nav>
+  <div class="header__tools">
+    <span class="status mono" id="status"><i class="status__dot"></i><span data-i18n-profile="availability"></span></span>
+    <span class="clock mono" id="clock" aria-label="Giờ địa phương"></span>
+    <button class="tool mono" id="langBtn" type="button" aria-label="Đổi ngôn ngữ">EN</button>
+    <button class="tool tool--icon" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối"><span class="theme-ico"></span></button>
+    <button class="tool mono kbd-btn" id="paletteBtn" type="button" aria-label="Mở bảng lệnh"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== Mobile menu ===== -->
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="Di động">
+    <ul class="mobile-menu__list">
+      <li><a href="#/" data-i18n="nav.home"></a></li>
+      <li><a href="#/work" data-i18n="nav.work"></a></li>
+      <li><a href="#/about" data-i18n="nav.about"></a></li>
+      <li><a href="#/stack" data-i18n="nav.stack"></a></li>
+      <li><a href="#/contact" data-i18n="nav.contact"></a></li>
+    </ul>
+  </nav>
+  <div class="mobile-menu__foot mono" id="mobileSocials"></div>
+</div>
+
+<!-- ===== Main ===== -->
+<main id="app" class="app" tabindex="-1"></main>
+
+<noscript>
+  <div style="padding:120px 24px;max-width:720px;margin:auto;font-family:system-ui">
+    <h1>Portfolio</h1><p>Trang này cần JavaScript để hiển thị đầy đủ. Vui lòng bật JavaScript.</p>
+  </div>
+</noscript>
+
+<!-- ===== Overlays ===== -->
+<div class="preview" id="preview" aria-hidden="true"><div class="preview__inner"><img alt="" id="previewImg"></div></div>
+<div class="curtain" id="curtain" aria-hidden="true"><span class="curtain__label mono" id="curtainLabel"></span></div>
+<div class="scroll-hud mono" id="scrollHud" aria-hidden="true">↓ <span>000</span>%</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__backdrop" data-close></div>
+  <div class="palette__box" role="dialog" aria-modal="true" aria-label="Bảng lệnh">
+    <div class="palette__input-wrap mono"><span class="acc">&gt;</span>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox"></ul>
+  </div>
+</div>
+
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
