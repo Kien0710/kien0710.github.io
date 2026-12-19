@@ -46,8 +46,9 @@ window.PORTFOLIO = {
 
   socials: [
     { id: 'github',   label: 'GitHub',   url: 'https://github.com/Kien0710' },
-    { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/trung-ki%C3%AAn-undefined-541335427/' },
-    { id: 'email',    label: 'Email',    url: 'mailto:kien7708@gmail.com' }
+    { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/trung-kiên-lê-hồ-541335427/' },
+    { id: 'email',    label: 'Email',    url: 'mailto:kien7708@gmail.com' },
+    { id: 'facebook',   label: 'Facebook',   url: 'https://www.facebook.com/le.ho.trung.kien.0710' }
   ],
 
   githubUser: 'Kien0710',
