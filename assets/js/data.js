@@ -236,7 +236,13 @@ window.PORTFOLIO = {
     { period: { vi: 'Hiện tại', en: 'Present' }, title: { vi: 'Sinh viên Công nghệ Thông tin', en: 'Information Technology student' }, org: { vi: 'Trường ĐH Giao thông Vận tải TP.HCM (UTH)', en: 'Ho Chi Minh City University of Transport (UTH)' } }
   ],
 
-  certifications: [],
+  /* Chứng chỉ: thêm mỗi chứng chỉ một dòng theo mẫu dưới (bỏ dấu // ở đầu dòng).
+     title: tên chứng chỉ · issuer: nơi cấp · date: tháng/năm · id: mã chứng chỉ (nếu có)
+     url: link xác minh (Coursera, Microsoft Learn, Credly...) — có link thì nhà tuyển dụng tin hơn.
+     Để trống [] thì mục Chứng chỉ tự ẩn. */
+  certifications: [
+    // { title: 'Tên chứng chỉ', issuer: 'Nơi cấp', date: '06/2026', id: '', url: 'https://...' },
+  ],
 
   // learning = đang học (hiện nhãn nhỏ); primary / secondary = đã dùng trong dự án
   skills: [

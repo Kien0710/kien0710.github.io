@@ -51,7 +51,7 @@
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
       kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
-      about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
+      about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', certView: 'Xem chứng chỉ', certId: 'Mã', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
       stack: { title: 'Stack', gh: 'GitHub', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Tỉ lệ ngôn ngữ' },
       contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
       cv: { print: 'In / Lưu PDF', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
@@ -70,7 +70,7 @@
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
       kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
-      about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
+      about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', certView: 'View credential', certId: 'ID', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
       stack: { title: 'Stack', gh: 'GitHub', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Language share' },
       contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
       cv: { print: 'Print / Save PDF', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
@@ -299,7 +299,17 @@
           (bullets ? '<ul class="tl-row__bullets">' + bullets + '</ul>' : '') + '</div>';
       }).join('');
     }
-    var certs = (D.certifications || []).map(function (c) { return { period: String(c.year), title: c.title, org: '', note: '' }; });
+    var certs = (D.certifications || []).filter(function (c) { return c && c.title; });
+    function certRows(list) {
+      return list.map(function (c, i) {
+        var meta = [];
+        if (c.id) meta.push(esc(u('about.certId')) + ': ' + esc(c.id));
+        if (c.url) meta.push('<a class="link-u" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(u('about.certView')) + ' ↗</a>');
+        return '<div class="tl-row cert-row" data-reveal style="--d:' + (i * 80) + 'ms"><span class="tl-row__period">' + esc(t(c.date) || String(c.year || '')) + '</span>' +
+          '<span class="tl-row__title">' + esc(t(c.title)) + '</span><span class="tl-row__org">' + esc(t(c.issuer) || '') + '</span>' +
+          '<span class="tl-row__note">' + meta.join(' · ') + '</span></div>';
+      }).join('');
+    }
     return '<section class="page-head container">' +
       '<div class="label" data-reveal><b>' + esc(P.name) + '</b> · ' + esc(t(P.role)) + '</div>' +
       '<h1 class="page-title" tabindex="-1" data-reveal-lines>' + lines([esc(u('about.title'))]) + '</h1></section>' +
@@ -319,7 +329,7 @@
       }).join('') + '</div></section>' +
       '<section class="section container"><div class="s-head"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.edu'))]) + '</h2></div>' +
       tl(D.education || []) +
-      (certs.length ? '<div class="s-head" style="margin-top:72px"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.certs'))]) + '</h2></div>' + tl(certs) : '') +
+      (certs.length ? '<div class="s-head" style="margin-top:72px"><h2 class="s-title" data-reveal-lines>' + lines([esc(u('about.certs'))]) + '</h2></div>' + certRows(certs) : '') +
       '<div class="rule" data-reveal="rule"></div></section>' + footer();
   }
 
@@ -384,6 +394,9 @@
     var skills = (D.skills || []).map(function (g) {
       return '<div class="cv__skill"><b>' + esc(g.group) + ':</b> ' + g.items.map(function (it) { return esc(it[0]) + (it[1] === 'learning' ? ' (' + esc(u('cv.learning')) + ')' : ''); }).join(', ') + '</div>';
     }).join('');
+    var certsCv = (D.certifications || []).filter(function (c) { return c && c.title; }).map(function (c) {
+      return '<div class="cv__row"><b>' + esc(t(c.title)) + (c.issuer ? ' · ' + esc(t(c.issuer)) : '') + (c.url ? ' · <a href="' + esc(c.url) + '">' + esc(u('about.certView')) + '</a>' : '') + '</b><span>' + esc(t(c.date) || String(c.year || '')) + '</span></div>';
+    }).join('');
     var edu = (D.education || []).map(function (e) {
       return '<div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>';
     }).join('');
@@ -400,6 +413,7 @@
       sec(u('cv.projects'), proj) +
       sec(u('cv.exp'), exp) +
       sec(u('cv.skills'), skills) +
+      (certsCv ? sec(u('about.certs'), certsCv) : '') +
       '</article></section>' + '<div class="no-print">' + footer() + '</div>';
   }
 
@@ -1057,7 +1071,7 @@
   function boot() {
     var pre = $('#preloader');
     var tiles = buildTiles();
-    var certs = (D.certifications || []).map(function (c) { return c.short || c.title; }).join(' · ') || P.stackShort;
+    var certs = (D.certifications || []).map(function (c) { return c.short || t(c.title); }).join(' · ') || P.stackShort;
     var L = D.bootFacts && D.bootFacts.length
       ? [UI[state.lang].boot[0]].concat(D.bootFacts.map(t), [UI[state.lang].boot[4]])
       : UI[state.lang].boot.map(function (s) { return s.replace('{y}', P.yearsExperience || 1).replace('{n}', D.projects.length).replace('{c}', certs); });
