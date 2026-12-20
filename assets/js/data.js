@@ -348,7 +348,7 @@ window.PORTFOLIO = {
       title: { vi: 'Google Cloud: 14 huy hiệu hoàn thành', en: 'Google Cloud: 14 completion badges' },
       issuer: 'Google Skills (Cloud Skills Boost)',
       date: '03–04/2024',
-      url: '',   // bật "Make profile public" trên Google Skills rồi dán link public_profiles vào đây
+      url: 'https://www.skills.google/public_profiles/f430167c-57f2-4c89-a10b-87c6fc8eef1d',
       items: [
         'Build Infrastructure with Terraform on Google Cloud',
         'Manage Kubernetes in Google Cloud',
