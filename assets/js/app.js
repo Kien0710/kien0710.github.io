@@ -45,15 +45,15 @@
     vi: {
       nav: { home: 'Trang chủ', work: 'Dự án', about: 'Giới thiệu', stack: 'GitHub', cv: 'CV', contact: 'Liên hệ' },
       skip: 'Bỏ qua tới nội dung',
-      hero: { kicker: 'Portfolio', viewWork: 'Xem dự án', cv: 'Tải CV', viewCv: 'Xem CV', role: 'Định hướng', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
-      work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.' },
+      hero: { kicker: 'Portfolio', viewWork: 'Xem dự án', cv: 'Tải CV', viewCv: 'Xem CV', role: 'Định hướng', now: 'Hiện tại', loc: 'Nơi ở', stack: 'Stack', status: 'Trạng thái' },
+      work: { selected: 'Dự án tiêu biểu', all: 'Tất cả dự án', title: 'Dự án', filterAll: 'Tất cả', idx: '#', project: 'Dự án', stack: 'Công nghệ', year: 'Năm', empty: 'Chưa có dự án trong nhóm này.', live: 'Demo online' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'Về tôi', more: 'Đọc thêm', exp: 'năm kinh nghiệm', projects: 'dự án đã ra mắt' },
       kase: { back: 'Tất cả dự án', role: 'Vai trò', year: 'Năm', duration: 'Thời gian', stack: 'Công nghệ', problem: 'Vấn đề', solution: 'Đã làm', results: 'Con số', shots: 'Ảnh chụp', arch: 'Kiến trúc', users: 'Người dùng', status: 'Trạng thái', learned: 'Bài học', live: 'Xem trực tiếp', code: 'Mã nguồn', next: 'Dự án tiếp theo', of: '/' },
       about: { title: 'Giới thiệu', exp: 'Kinh nghiệm', edu: 'Học vấn', certs: 'Chứng chỉ', certView: 'Xem chứng chỉ', certId: 'Mã', skills: 'Kỹ năng', primary: 'Thành thạo', secondary: 'Sử dụng tốt', learning: 'đang học' },
       stack: { title: 'GitHub', gh: 'Tổng quan', live: 'Đồng bộ trực tiếp', sample: 'Dữ liệu lưu sẵn', loading: 'Đang tải…', repos: 'Repo công khai', stars: 'Tổng số sao', followers: 'Người theo dõi', since: 'Năm bắt đầu trên GitHub', langs: 'Ngôn ngữ', recent: 'Cập nhật gần đây', profile: 'Xem hồ sơ GitHub', uses: 'Công cụ hằng ngày', langShare: 'Ngôn ngữ đã dùng trong repo' },
       contact: { title: 'Liên hệ', lead: 'Cách nhanh nhất để liên hệ với tôi là email. Bạn cũng có thể nhắn qua LinkedIn hoặc Facebook.', copy: 'Nhấn để sao chép', mail: 'Mở ứng dụng email', local: 'Giờ của tôi', copied: 'Đã sao chép email', cvRow: 'CV', cvHandle: 'Tải bản PDF mới nhất', cvPage: 'Xem CV một trang, có thể in ra PDF' },
-      cv: { print: 'In / Lưu PDF', download: 'Tải CV (PDF)', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học' },
+      cv: { print: 'In / Lưu PDF', download: 'Tải CV (PDF)', hint: 'CV một trang, lấy từ cùng dữ liệu với trang web. Bấm nút để in hoặc chọn "Lưu thành PDF".', summary: 'Tóm tắt', exp: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', edu: 'Học vấn', learning: 'đang học', now: 'Hiện tham gia:' },
       footer: { cta: 'Liên hệ', built: 'Tự viết bằng HTML, CSS, JavaScript', source: 'Mã nguồn', top: 'Lên đầu trang' },
       palette: { ph: 'Gõ lệnh hoặc tìm kiếm…', go: 'Đi tới', project: 'Dự án', copyEmail: 'Sao chép email', openGh: 'Mở GitHub', openLi: 'Mở LinkedIn', cv: 'Tải CV', theme: 'Đổi giao diện sáng / tối', lang: 'Switch to English', empty: 'Không tìm thấy lệnh', action: 'Lệnh', link: 'Liên kết' },
       cursor: { view: 'Xem', open: 'Mở', copy: 'Sao chép', next: 'Tiếp', drag: 'Kéo' },
@@ -63,15 +63,15 @@
     en: {
       nav: { home: 'Home', work: 'Work', about: 'About', stack: 'GitHub', cv: 'CV', contact: 'Contact' },
       skip: 'Skip to content',
-      hero: { kicker: 'Portfolio', viewWork: 'View work', cv: 'Download CV', viewCv: 'View CV', role: 'Focus', loc: 'Based in', stack: 'Stack', status: 'Status' },
-      work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.' },
+      hero: { kicker: 'Portfolio', viewWork: 'View work', cv: 'Download CV', viewCv: 'View CV', role: 'Focus', now: 'Currently', loc: 'Based in', stack: 'Stack', status: 'Status' },
+      work: { selected: 'Selected work', all: 'All projects', title: 'Work', filterAll: 'All', idx: '#', project: 'Project', stack: 'Stack', year: 'Year', empty: 'No projects in this group yet.', live: 'Live demo' },
       types: { web: 'Web', backend: 'Backend', devops: 'DevOps', ai: 'AI / ML', mobile: 'Mobile' },
       teaser: { label: 'About', more: 'Read more', exp: 'years of experience', projects: 'projects shipped' },
       kase: { back: 'All projects', role: 'Role', year: 'Year', duration: 'Duration', stack: 'Stack', problem: 'Problem', solution: 'What was built', results: 'Numbers', shots: 'Screenshots', arch: 'Architecture', users: 'Used by', status: 'Status', learned: 'Lesson', live: 'Live site', code: 'Source code', next: 'Next project', of: '/' },
       about: { title: 'About', exp: 'Experience', edu: 'Education', certs: 'Certifications', certView: 'View credential', certId: 'ID', skills: 'Skills', primary: 'Primary', secondary: 'Secondary', learning: 'learning' },
       stack: { title: 'GitHub', gh: 'Overview', live: 'Live sync', sample: 'Saved snapshot', loading: 'Loading…', repos: 'Public repos', stars: 'Total stars', followers: 'Followers', since: 'On GitHub since', langs: 'Languages', recent: 'Recently updated', profile: 'View GitHub profile', uses: 'Daily tools', langShare: 'Languages used in my repos' },
       contact: { title: 'Contact', lead: 'Email is the fastest way to reach me. LinkedIn or Facebook work too.', copy: 'Click to copy', mail: 'Open mail app', local: 'My local time', copied: 'Email copied', cvRow: 'CV', cvHandle: 'Download the latest PDF', cvPage: 'One-page CV, printable to PDF' },
-      cv: { print: 'Print / Save PDF', download: 'Download CV (PDF)', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning' },
+      cv: { print: 'Print / Save PDF', download: 'Download CV (PDF)', hint: 'A one-page CV built from the same data as this site. Use the button to print or choose "Save as PDF".', summary: 'Summary', exp: 'Experience', projects: 'Projects', skills: 'Skills', edu: 'Education', learning: 'learning', now: 'Currently:' },
       footer: { cta: 'Get in touch', built: 'Built by hand with HTML, CSS, JavaScript', source: 'Source', top: 'Back to top' },
       palette: { ph: 'Type a command or search…', go: 'Go to', project: 'Project', copyEmail: 'Copy email', openGh: 'Open GitHub', openLi: 'Open LinkedIn', cv: 'Download CV', theme: 'Toggle light / dark', lang: 'Chuyển sang Tiếng Việt', empty: 'No matching command', action: 'Action', link: 'Link' },
       cursor: { view: 'View', open: 'Open', copy: 'Copy', next: 'Next', drag: 'Drag' },
@@ -140,7 +140,7 @@
     return '<a class="work-row" href="#/work/' + esc(p.slug) + '" data-slug="' + esc(p.slug) + '" data-type="' + esc(p.type) + '" data-cursor="view" style="--d:' + (i * 60) + 'ms">' +
       '<div class="work-row__in">' +
       '<span class="work-row__idx">' + pad2(i + 1) + '</span>' +
-      '<span class="work-row__title">' + esc(p.title) + '<small>' + esc(t(p.summary)) + '</small></span>' +
+      '<span class="work-row__title">' + esc(p.title) + (p.live ? ' <span class="live-chip"><i aria-hidden="true"></i>' + esc(u('work.live')) + '</span>' : '') + '<small>' + esc(t(p.summary)) + '</small></span>' +
       '<span class="work-row__stack">' + esc(p.stack.slice(0, 3).join(' · ')) + '</span>' +
       '<span class="work-row__year"><span>' + p.year + '</span><span class="work-row__arr" aria-hidden="true">→</span></span>' +
       '<div class="work-row__thumb"><img src="' + cover(p) + '" alt="" loading="lazy" decoding="async"></div>' +
@@ -186,6 +186,7 @@
       '<dl class="meta" data-reveal style="--d:450ms">' +
       '<dt>' + esc(u('hero.role')) + '</dt><dd class="meta__role">' + esc(t(P.role)) + '</dd>' +
       '<dt>' + esc(u('hero.loc')) + '</dt><dd>' + esc(t(P.location)) + ' · ' + esc(P.tzLabel) + '</dd>' +
+      (t(P.current) ? '<dt>' + esc(u('hero.now')) + '</dt><dd>' + esc(t(P.current)) + '</dd>' : '') +
       '<dt>' + esc(u('hero.stack')) + '</dt><dd>' + esc(P.stackShort) + '</dd>' +
       '<dt>' + esc(u('hero.status')) + '</dt><dd>' + (P.available ? '<span class="acc">●</span> ' : '') + esc(t(P.availability)) + '</dd>' +
       '</dl></div>' +
@@ -208,7 +209,7 @@
       '<div class="teaser grid">' +
       '<div class="teaser__text"><p class="statement" data-reveal-lines>' + lines(clauses(t(P.statement)).map(esc)) + '</p></div>' +
       '<div class="teaser__side" data-reveal style="--d:200ms">' +
-      '<div class="results" style="grid-template-columns:1fr 1fr">' +
+      '<div class="results" style="grid-template-columns:repeat(' + ((D.stats || []).length === 3 ? 3 : 2) + ',1fr)">' +
       (D.stats && D.stats.length ? D.stats : [{ value: (years || 1) + '+', label: u('teaser.exp') }, { value: String(D.projects.length), label: u('teaser.projects') }]).map(function (s) {
         return '<div class="result"><div class="result__v" data-count-text="' + esc(s.value) + '">' + esc(s.value) + '</div><div class="result__l label">' + esc(t(s.label)) + '</div></div>';
       }).join('') +
@@ -311,7 +312,8 @@
       return rows.map(function (e, i) {
         var bullets = (e.bullets || []).map(function (b) { return '<li><b>' + esc(t(b.k)) + ':</b> ' + esc(t(b.v)) + '</li>'; }).join('');
         return '<div class="tl-row" data-reveal style="--d:' + (i * 80) + 'ms"><span class="tl-row__period">' + esc(t(e.period)) + '</span><span class="tl-row__title">' + esc(t(e.title)) + '</span><span class="tl-row__org">' + esc(t(e.org)) + '</span><span class="tl-row__note">' + esc(t(e.note) || '') + '</span>' +
-          (bullets ? '<ul class="tl-row__bullets">' + bullets + '</ul>' : '') + '</div>';
+          (bullets ? '<ul class="tl-row__bullets">' + bullets + '</ul>' : '') +
+          (e.link ? '<a class="link-u tl-row__link" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t(e.linkLabel) || e.link) + ' ↗</a>' : '') + '</div>';
       }).join('');
     }
     var certs = (D.certifications || []).filter(function (c) { return c && c.title; });
@@ -398,7 +400,7 @@
     function sec(title, body) { return '<section class="cv__sec"><h2 class="cv__h">' + esc(title) + '</h2>' + body + '</section>'; }
     var exp = (D.experience || []).map(function (e) {
       return '<div class="cv__item"><div class="cv__row"><b>' + esc(t(e.title)) + ' · ' + esc(t(e.org)) + '</b><span>' + esc(t(e.period)) + '</span></div>' +
-        '<ul>' + (e.bullets || []).map(function (b) { return '<li>' + esc(t(b.k)) + ': ' + esc(t(b.v)) + '</li>'; }).join('') + '</ul></div>';
+        '<ul>' + (e.bullets || []).slice(0, e.cvBullets || 99).map(function (b) { return '<li>' + esc(t(b.k)) + ': ' + esc(t(b.v)) + '</li>'; }).join('') + '</ul></div>';
     }).join('');
     var proj = D.projects.filter(function (p) { return !p.cvHide && (p.type !== 'mobile' || p.role.vi !== 'Cá nhân'); }).map(function (p) {
       var pts = list(p.solution).slice(0, 2);
@@ -425,10 +427,10 @@
       (P.cvPdf ? '<a class="btn" href="' + esc(t(P.cvPdf)) + '" download data-magnetic>' + esc(u('cv.download')) + ' ' + arrow('down') + '</a>' : '') + '</div></section>' +
       '<section class="container cv-wrap"><article class="cv" data-reveal="fade">' +
       '<header class="cv__top"><h1 class="cv__name">' + esc(P.name) + '</h1><div class="cv__role">' + esc(t(P.role)) + '</div><div class="cv__contact">' + contacts.join(' · ') + '</div></header>' +
-      sec(u('cv.summary'), '<p>' + esc(t(P.headline)) + '</p>') +
+      sec(u('cv.summary'), '<p>' + esc(t(P.headline)) + (t(P.current) ? ' ' + esc(u('cv.now')) + ' ' + esc(t(P.current)) + '.' : '') + '</p>') +
       sec(u('cv.edu'), edu) +
-      sec(u('cv.projects'), proj) +
       sec(u('cv.exp'), exp) +
+      sec(u('cv.projects'), proj) +
       sec(u('cv.skills'), skills) +
       (certsCv ? sec(u('about.certs'), certsCv) : '') +
       '</article></section>' + '<div class="no-print">' + footer() + '</div>';
@@ -874,7 +876,7 @@
 
   function setTheme(th) {
     html.setAttribute('data-theme', th); store('pf-theme', th);
-    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', th === 'light' ? '#f3f2ee' : '#0b0b0c');
+    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', th === 'light' ? '#fbfcfa' : '#0b0b0c');
   }
   function toggleTheme() {
     var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

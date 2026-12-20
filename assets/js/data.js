@@ -17,7 +17,9 @@ window.PORTFOLIO = {
     timezone: 'Asia/Ho_Chi_Minh',
     tzLabel: 'GMT+7',
     available: true,                   // true = chấm xanh "Đang tìm việc"
-    availability: { vi: 'Đang tìm thực tập Backend', en: 'Open to backend internships' },
+    availability: { vi: 'Tìm vị trí thực tập / Fresher Backend', en: 'Open to backend intern / fresher roles' },
+    // Đang làm gì (hiện ở đầu trang chủ). Bỏ trống '' để ẩn.
+    current: { vi: 'FPT Software · chương trình AI for Coding (Tech Incubator)', en: 'FPT Software · AI for Coding (Tech Incubator program)' },
     stackShort: 'C# · ASP.NET Core · PHP · SQL Server · MySQL',
     email: 'kien7708@gmail.com',
     cv: '',                            // Khi có CV: đặt file vào assets/cv.pdf rồi ghi 'assets/cv.pdf'
@@ -25,8 +27,8 @@ window.PORTFOLIO = {
     photo: 'assets/img/avatar.jpg',     // ảnh chân dung ở trang Giới thiệu (để '' nếu không muốn hiện)
     cvPdf: { vi: 'assets/cv/LeHoTrungKien-CV.pdf', en: 'assets/cv/LeHoTrungKien-CV-EN.pdf' },
     bio: {
-      vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu. Từ kinh nghiệm đó tôi tự viết CineBook, một API đặt vé xem phim bằng ASP.NET Core 8 có chặn bán trùng ghế.',
-      en: 'I study Information Technology at Ho Chi Minh City University of Transport. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings. That experience led to CineBook, a movie ticket booking API I built solo in ASP.NET Core 8 that prevents double-selling seats.'
+      vi: 'Tôi đang học Công nghệ Thông tin tại Trường ĐH Giao thông Vận tải TP.HCM và tham gia chương trình AI for Coding (Tech Incubator) của FPT Software sau bài đánh giá FPT Talent Assessment. Trong các đồ án nhóm tôi chủ yếu làm backend: sửa lỗi và refactor API đặt hàng, thanh toán của dự án Eyewear theo ticket Jira; viết lớp lưu trữ và phần cấu hình cho extension VS Code của AIPSO; tham gia backend hệ thống KoiPond bằng ASP.NET Core. Từ 07/2024 đến 03/2026 tôi làm nhân viên kỹ thuật ở Lotte Cinema, lo lịch chiếu, máy chiếu, âm thanh và xử lý sự cố trong giờ chiếu. Từ kinh nghiệm đó tôi tự viết CineBook, một API đặt vé xem phim bằng ASP.NET Core 8 có chặn bán trùng ghế.',
+      en: 'I study Information Technology at Ho Chi Minh City University of Transport and take part in FPT Software\'s AI for Coding (Tech Incubator) program, which I joined through the FPT Talent Assessment. In team projects I mostly work on the backend: fixing and refactoring the ordering and payment API of the Eyewear project from Jira tickets, writing the storage layer and settings for the AIPSO VS Code extension, and working on the KoiPond backend in ASP.NET Core. From Jul 2024 to Mar 2026 I was technical staff at Lotte Cinema, handling showtime schedules, projectors, sound and incidents during screenings. That experience led to CineBook, a movie ticket booking API I built solo in ASP.NET Core 8 that prevents double-selling seats.'
     },
     statement: {
       vi: 'Tôi viết backend bằng C# và PHP, quen làm theo ticket, mở pull request và để người khác review code.',
@@ -37,7 +39,8 @@ window.PORTFOLIO = {
   // Hai con số ở phần "Về tôi" trang chủ (chỉ ghi số có thật, kiểm chứng được)
   stats: [
     { value: '17', label: { vi: 'pull request ở AIPSO và Eyewear', en: 'pull requests in AIPSO and Eyewear' } },
-    { value: '20', label: { vi: 'tháng làm kỹ thuật ở Lotte Cinema', en: 'months of technical work at Lotte Cinema' } }
+    { value: '20', label: { vi: 'tháng làm kỹ thuật ở Lotte Cinema', en: 'months of technical work at Lotte Cinema' } },
+    { value: '91%', label: { vi: 'FPT Talent Assessment (Common Skills)', en: 'FPT Talent Assessment (Common Skills)' } }
   ],
 
   socials: [
@@ -109,7 +112,7 @@ window.PORTFOLIO = {
       year: 2026,
       type: 'ai',
       role: { vi: 'Thành viên nhóm · Storage & cấu hình', en: 'Team member · Storage & settings' },
-      duration: { vi: 'Đồ án nhóm · 12/2026', en: 'Team project · Dec 2026' },
+      duration: { vi: 'FPT Software Tech Incubator · 12/2026', en: 'FPT Software Tech Incubator · Dec 2026' },
       stack: ['TypeScript', 'VS Code Extension API', 'Node.js', 'Unit testing'],
       summary: {
         vi: 'Extension VS Code dùng nhiều Agent AI để viết yêu cầu, dựng khung, sinh code và kiểm thử một website. Tôi làm lớp lưu trữ và phần cấu hình.',
@@ -306,10 +309,26 @@ window.PORTFOLIO = {
 
   experience: [
     {
+      // Ngày bắt đầu: nhờ bạn xác nhận lại (đang ghi theo tháng làm bài FPT Talent Assessment)
+      period: { vi: '11/2026 — nay', en: 'Nov 2026 — Present' },
+      title: { vi: 'Thành viên chương trình AI for Coding (Tech Incubator)', en: 'AI for Coding (Tech Incubator) program member' },
+      org: 'FPT Software',
+      note: { vi: 'Chương trình ươm tạo công nghệ cho sinh viên, làm dự án nhóm AIPSO.', en: 'Technology incubator program for students, working on the team project AIPSO.' },
+      bullets: [
+        { k: { vi: 'Dự án AIPSO', en: 'AIPSO project' }, v: { vi: 'cùng nhóm làm extension VS Code dùng nhiều Agent AI để phân tích yêu cầu, dựng khung, sinh code và kiểm thử một website.', en: 'building, as a team, a VS Code extension where several AI agents analyse requirements, scaffold, generate code and test a website.' } },
+        { k: { vi: 'Phần tôi làm', en: 'My part' }, v: { vi: 'lớp lưu trữ và cấu hình: ghi file nguyên tử, khoá run.lock, cất API key trong SecretStorage; 8 PR đã merge, mỗi tính năng có test riêng.', en: 'the storage and settings layer: atomic writes, a run.lock file, API keys in SecretStorage; 8 merged PRs, each feature with its own tests.' } },
+        { k: { vi: 'Đầu vào', en: 'Selection' }, v: { vi: 'được chọn qua bài đánh giá FPT Talent Assessment, phần Common Skills đạt 91%.', en: 'selected through the FPT Talent Assessment, scoring 91% in Common Skills.' } }
+      ],
+      cvBullets: 2,
+      link: 'https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/pulls?q=author%3AKien0710',
+      linkLabel: { vi: 'Xem PR của tôi', en: 'See my PRs' }
+    },
+    {
       period: { vi: '07/2024 — 03/2026', en: 'Jul 2024 — Mar 2026' },
       title: { vi: 'Nhân viên kỹ thuật', en: 'Technical Staff' },
       org: 'Lotte Cinema',
       note: { vi: 'Vận hành hệ thống trình chiếu, âm thanh và kỹ thuật sự kiện.', en: 'Ran projection, sound and event technical systems.' },
+      cvBullets: 3,                    // CV một trang chỉ lấy 3 ý đầu
       bullets: [
         { k: { vi: 'Lập lịch TVC & lịch chiếu', en: 'TVC & showtime scheduling' }, v: { vi: 'thiết lập lịch phát hằng ngày/tuần trên hệ thống máy chiếu, đúng giờ, đúng phòng.', en: 'set daily/weekly playback schedules on the projection system — right time, right screen.' } },
         { k: { vi: 'Vận hành thiết bị', en: 'Equipment operations' }, v: { vi: 'kiểm tra, cấu hình và vận hành máy chiếu, âm thanh và thiết bị kỹ thuật trong rạp.', en: 'checked, configured and operated projectors, sound and in-cinema equipment.' } },
@@ -365,7 +384,7 @@ window.PORTFOLIO = {
         'Classify Images with TensorFlow on Google Cloud',
         'Detect Manufacturing Defects Using Visual Inspection AI'
       ],
-      cvItems: 5   // số huy hiệu đầu tiên ghi trong CV
+      cvItems: 3   // số huy hiệu đầu tiên ghi trong CV
     },
   ],
 
