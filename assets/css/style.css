@@ -623,7 +623,7 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2)
 .race__cols, .race__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; padding: 8px 6px; font: 400 13px/1.2 var(--mono); border-top: 1px solid var(--line); }
 .race__cols { font-size: 12px; color: var(--mute); border-top: 0; padding-top: 0; }
 .race__row--slot { background: var(--acc); color: var(--acc-ink); border-color: transparent; font-weight: 500; }
-.race__index { margin-top: 10px; padding: 7px 6px; border-radius: 3px; text-align: center; font: 500 11px/1.2 var(--mono); position: relative; border: 1px solid var(--line-2); color: var(--fg-2); }
+.race__index { margin-top: 10px; padding: 7px 6px; border-radius: 3px; text-align: center; font: 500 12px/1.2 var(--mono); position: relative; border: 1px solid var(--line-2); color: var(--fg-2); }
 .race__hit { position: absolute; inset: -1px; display: grid; place-items: center; border-radius: inherit; background: var(--bad); color: var(--bad-ink); opacity: 0; }
 .race__pill { position: absolute; left: 0; top: 0; z-index: 2; width: 48px; height: 28px; border-radius: 99px; background: var(--fg); color: var(--bg); font: 500 13px/28px var(--mono); text-align: center; opacity: 0; will-change: transform; }
 .race__pill-end { position: absolute; inset: 0; border-radius: inherit; background: var(--acc); color: var(--acc-ink); }

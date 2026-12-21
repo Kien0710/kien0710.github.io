@@ -742,28 +742,31 @@
   }
   function inView(el) {
     el.classList.add('is-in');
-    if (el.hasAttribute('data-count')) countUp(el, +el.getAttribute('data-count'), el.textContent.replace(/[\d]/g, ''));
+    if (el.hasAttribute('data-count')) countText(el, el.textContent);
     if (el.hasAttribute('data-count-text')) countText(el, el.getAttribute('data-count-text'));
   }
-  function countUp(el, to, suffix) {
-    if (reduce || !to) return;
-    var start = performance.now(), dur = 1200;
-    (function f(now) {
-      var k = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(to * e) + suffix;
-      if (k < 1) requestAnimationFrame(f);
-    })(start);
-  }
-  // "−92%" / "120ms" / "10k" → đếm số, giữ tiền tố/hậu tố
+  // Số liệu đếm lên bằng GSAP: "91%" / "4490" / "1/10" → đếm phần số, giữ tiền tố/hậu tố.
+  // Chuỗi không phải một số (vd "1/10") hoặc người dùng bật giảm chuyển động thì giữ nguyên.
   function countText(el, str) {
     var m = String(str).match(/^([^\d]*)(\d+(?:\.\d+)?)([^\d]*)$/);
-    if (!m || reduce) return;
-    var to = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, start = performance.now(), dur = 1300;
-    (function f(now) {
-      var k = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = m[1] + (to * e).toFixed(dec) + m[3];
-      if (k < 1) requestAnimationFrame(f); else el.textContent = str;
-    })(start);
+    if (!m || reduce || el.hasAttribute('data-counting')) return;
+    var to = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length;
+    if (!to) return;
+    var show = function (v) { el.textContent = m[1] + v.toFixed(dec) + m[3]; };
+    // Về 0 ngay lập tức (trước khi GSAP tải xong) để không thấy số cuối rồi nhảy về 0
+    el.setAttribute('data-counting', '');
+    show(0);
+    // Trình đọc màn hình chỉ đọc số cuối, không đọc các số đang chạy
+    var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = str;
+    el.setAttribute('aria-hidden', 'true'); el.after(sr);
+    var finish = function () { el.textContent = str; el.removeAttribute('aria-hidden'); el.removeAttribute('data-counting'); sr.remove(); };
+    // Các ô cạnh nhau đếm lệch nhau theo --d đã dùng cho hiệu ứng hiện
+    var delay = (parseFloat(getComputedStyle(el.closest('[style*="--d"]') || el).getPropertyValue('--d')) || 0) / 1000;
+    loadGsap().then(function (gsap) {
+      if (!el.isConnected) return;
+      var o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.4, delay: delay, ease: 'power3.out', onUpdate: function () { show(o.v); }, onComplete: finish, onInterrupt: finish });
+    }).catch(finish);
   }
 
   function applyFilter(f, animate) {
