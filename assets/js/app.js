@@ -451,7 +451,7 @@
       '<div class="case-links" data-reveal style="--d:250ms"><button type="button" class="btn btn--acc" data-print data-magnetic>' + esc(u('cv.print')) + ' ' + arrow('down') + '</button>' +
       (P.cvPdf ? '<a class="btn" href="' + esc(t(P.cvPdf)) + '" download data-magnetic>' + esc(u('cv.download')) + ' ' + arrow('down') + '</a>' : '') + '</div></section>' +
       '<section class="container cv-wrap"><article class="cv" data-reveal="fade">' +
-      '<header class="cv__top"><h1 class="cv__name">' + esc(P.name) + '</h1><div class="cv__role">' + esc(t(P.role)) + '</div><div class="cv__contact">' + contacts.join(' · ') + '</div></header>' +
+      '<header class="cv__top"><h2 class="cv__name">' + esc(P.name) + '</h2><div class="cv__role">' + esc(t(P.role)) + '</div><div class="cv__contact">' + contacts.join(' · ') + '</div></header>' +
       sec(u('cv.summary'), '<p>' + esc(t(P.headline)) + (t(P.current) ? ' ' + esc(u('cv.now')) + ' ' + esc(t(P.current)) + '.' : '') + '</p>') +
       sec(u('cv.edu'), edu) +
       sec(u('cv.exp'), exp) +
