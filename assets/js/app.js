@@ -503,6 +503,7 @@
   var app = $('#app');
   function render(r) {
     state.route = r;
+    hidePreview();
     teardownView();
     app.innerHTML = viewFor(r);
     document.title = titleFor(r);
@@ -906,6 +907,8 @@
   document.documentElement.addEventListener('mouseenter', function () { cursorEl.classList.remove('is-hidden'); });
 
   document.addEventListener('pointerover', function (e) {
+    // Chuột không còn trên hàng dự án nào thì tắt ảnh xem trước (hàng có thể đã bị xoá khi chuyển trang)
+    if (pv.on && !(e.target.closest && e.target.closest('.work-row'))) hidePreview();
     if (!useCursor) return;
     var el = e.target.closest ? e.target.closest('[data-cursor], a, button, input, [role="option"]') : null;
     setCursor(el);
@@ -924,6 +927,7 @@
     if (!mqFine.matches || reduce) return;
     $$('.work-row', root).forEach(function (row) {
       row.addEventListener('mouseenter', function () {
+        if (state.busy || !app.contains(row)) return;   // đang chuyển trang thì không bật
         var p = D.projects.filter(function (x) { return x.slug === row.getAttribute('data-slug'); })[0];
         if (!p) return;
         var src = cover(p);
