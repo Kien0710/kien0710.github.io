@@ -407,7 +407,7 @@ window.PORTFOLIO = {
     { group: 'Backend', items: [['C# / ASP.NET Core (MVC, Minimal API)', 'primary'], ['Entity Framework Core', 'secondary'], ['ASP.NET Identity / JWT', 'secondary'], ['xUnit', 'secondary'], ['PHP', 'secondary'], ['REST API', 'secondary'], ['Postman', 'secondary']] },
     { group: 'Data & AI', items: [['SQL Server', 'secondary'], ['MySQL', 'secondary'], [{ vi: 'Thiết kế CSDL quan hệ', en: 'Relational database design' }, 'secondary'], ['Python', 'learning'], ['Machine Learning', 'learning']] },
     { group: 'Web & App', items: [['HTML / CSS / JavaScript', 'secondary'], ['TypeScript', 'secondary'], ['Bootstrap', 'secondary'], ['Kotlin', 'learning'], ['Jetpack Compose', 'learning']] },
-    { group: { vi: 'Công cụ & Vận hành', en: 'Tools & Operations' }, items: [['Git / GitHub', 'secondary'], ['GitHub Actions', 'secondary'], ['Docker', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], [{ vi: 'Claude Code (trợ lý lập trình AI)', en: 'Claude Code (AI coding assistant)' }, 'secondary'], [{ vi: 'Xử lý sự cố hệ thống', en: 'System troubleshooting' }, 'primary']] }
+    { group: { vi: 'Công cụ & Vận hành', en: 'Tools & Operations' }, items: [['Git / GitHub', 'secondary'], ['GitHub Actions', 'secondary'], ['Docker', 'secondary'], ['Jira', 'secondary'], ['Visual Studio', 'primary'], ['Android Studio', 'secondary'], [{ vi: 'Vận dụng AI trong lập trình', en: 'AI-assisted development' }, 'secondary'], [{ vi: 'Xử lý sự cố hệ thống', en: 'System troubleshooting' }, 'primary']] }
   ],
 
   uses: [
@@ -416,7 +416,6 @@ window.PORTFOLIO = {
     { k: 'Database', v: 'SQL Server · MySQL' },
     { k: 'Framework', v: 'ASP.NET Core 8 · EF Core' },
     { k: 'Version control', v: 'Git · GitHub' },
-    { k: 'AI coding', v: 'Claude Code' },
     { k: 'Công việc nhóm', v: 'Jira · Postman · Pull request review' }
   ],
 
