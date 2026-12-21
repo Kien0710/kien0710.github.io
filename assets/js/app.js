@@ -683,11 +683,20 @@
       var s = tl ? tl.time() : 0, i = s >= 5.3 ? 3 : s >= 3.1 ? 2 : s >= 1.5 ? 1 : 0;
       steps.forEach(function (li, n) { li.classList.toggle('is-on', n === i); });
     }
-    function progress() {
-      var r = root.getBoundingClientRect();
-      return clamp(-r.top / (r.height - innerHeight), 0, 1);
+    // Vị trí đo sẵn, đo lại khi chiều cao trang đổi: lúc cuộn không phải đọc bố cục
+    var top = 0, range = 1, sizes = null;
+    function measure() { // offsetTop không bị lệch bởi hiệu ứng chuyển trang
+      top = 0; for (var n = root; n; n = n.offsetParent) top += n.offsetTop;
+      range = Math.max(1, root.offsetHeight - innerHeight);
     }
-    function onScroll() { if (tl) gsap.to(tl, { progress: progress(), duration: .45, ease: 'power2.out', overwrite: true }); }
+    function progress() { return clamp((window.scrollY - top) / range, 0, 1); }
+    var last = -1;
+    function onScroll() {
+      var p = progress();
+      if (!tl || p === last) return;      // ngoài đoạn này thì không làm gì
+      last = p;
+      gsap.to(tl, { progress: p, duration: .45, ease: 'power2.out', overwrite: true });
+    }
     function stop() {
       if (!tl) return;
       gsap.killTweensOf(tl); tl.kill(); tl = null;
@@ -697,7 +706,8 @@
       stop();
       root.classList.toggle('race--live', raceCanRun());
       if (!raceCanRun()) return;
-      tl = build(); tl.progress(progress()); mark();
+      measure(); last = progress();
+      tl = build(); tl.progress(last); mark();
     }
     // Thanh địa chỉ trên điện thoại chỉ đổi chiều cao: không dựng lại
     function onResize() {
@@ -706,10 +716,11 @@
     }
     mark();
     if (!raceCanRun()) return;
-    viewCleanups.push(function () { alive = false; stop(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); });
+    viewCleanups.push(function () { alive = false; stop(); if (sizes) sizes.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); });
     Promise.all([loadGsap(), document.fonts ? document.fonts.ready : 0]).then(function (res) {
       if (!alive) return;
       gsap = res[0]; start();
+      if (window.ResizeObserver) { sizes = new ResizeObserver(function () { if (tl) { measure(); onScroll(); } }); sizes.observe(app); }
       addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
     }).catch(function () { root.classList.remove('race--live'); });
   }
