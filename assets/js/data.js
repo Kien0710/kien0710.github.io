@@ -218,7 +218,7 @@ window.PORTFOLIO = {
       ],
       cover: 'assets/img/lifeweb-today.jpg',
       gallery: [
-        { src: 'assets/img/lifeweb-vocab.jpg', cap: { vi: 'Ôn thẻ từ vựng theo lịch lặp lại (dữ liệu mẫu)', en: 'Spaced-repetition flashcard review (sample data)' } },
+        { src: 'assets/img/lifeweb-vocab.jpg', cap: { vi: 'Ôn thẻ: lật xem đáp án, phím tắt và thanh tiến độ buổi ôn (dữ liệu mẫu)', en: 'Flashcard review: flip to reveal, keyboard shortcuts and a session progress bar (sample data)' } },
         { src: 'assets/img/lifeweb-diary.jpg', cap: { vi: 'Nhật ký tiếng Anh và góp ý lỗi tự động (dữ liệu mẫu)', en: 'English diary with automatic feedback (sample data)' } }
       ],
       live: '',
