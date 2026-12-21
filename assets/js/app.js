@@ -278,7 +278,8 @@
     parts.push([u('kase.stack'), '<div class="chips">' + p.stack.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>']);
     if (p.results && p.results.length) parts.push([u('kase.results'), results]);
     if (p.learned) parts.push([u('kase.learned'), '<p>' + esc(t(p.learned)) + '</p>']);
-    var blocks = parts.map(function (b, i) { return block(b[0], b[1], i + 1); });
+    if (p.race) parts.splice(p.problem ? 2 : 1, 0, [t(p.race.label), null]);
+    var blocks = parts.map(function (b, i) { return b[1] === null ? raceBlock(p.race, i + 1) : block(b[0], b[1], i + 1); });
     return '<article>' +
       '<section class="case-hero container">' +
       '<div class="case-nav label" data-reveal><a class="link-u" href="#/work">← ' + esc(u('kase.back')) + '</a><span>' + pad2(idx + 1) + ' ' + u('kase.of') + ' ' + pad2(D.projects.length) + '</span></div>' +
@@ -304,6 +305,30 @@
       '<span class="sr-only">' + esc(next.title) + '</span></a>' +
       '</article>' + footer();
   }
+
+  // Hình minh hoạ hai request đặt cùng một ghế. HTML gốc là trạng thái cuối, đủ nghĩa khi không có chuyển động.
+  function raceBlock(r, n) {
+    function card(id, code, msg) {
+      return '<div class="race__card race__card--' + id + '"><b class="race__who">' + esc(t(r.customer)) + ' ' + id.toUpperCase() + '</b>' +
+        '<span class="race__seats"><i class="is-taken">5</i><i>6</i><i class="race__e7">7<i class="race__e7-end">7</i></i><i>8</i></span>' +
+        '<span class="race__resp"><b>' + code + '</b><span>' + esc(t(msg)) + '</span></span></div>';
+    }
+    function pill(id, code) { return '<span class="race__pill race__pill--' + id + '"><span>E7</span><span class="race__pill-end">' + code + '</span></span>'; }
+    var wires = ['a1', 'b1', 'a2', 'b2'].map(function (w) { return '<i class="race__wire race__wire--' + w + '"></i>'; }).join('');
+    return '<div class="race' + (raceCanRun() ? ' race--live' : '') + '" data-race><div class="race__pin grid">' +
+      '<div class="race__text"><div class="label"><b>' + pad2(n) + '</b> ' + esc(t(r.label)) + '</div>' +
+      '<ol class="race__steps">' + r.steps.map(function (s) { return '<li><b>' + esc(t(s.k)) + '</b><span>' + esc(t(s.v)) + '</span></li>'; }).join('') + '</ol></div>' +
+      '<div class="race__stage" aria-hidden="true">' + wires +
+      card('a', '201 Created', r.ok) + card('b', '409 Conflict', r.taken) +
+      '<div class="race__api"><b>CineBook API</b><span class="race__check">' + esc(t(r.free)) + '</span><span class="race__check">' + esc(t(r.free)) + '</span></div>' +
+      '<div class="race__db"><b>BookedSeats</b><div class="race__cols"><span>ShowtimeId</span><span>SeatCode</span></div>' +
+      '<div class="race__row"><span>12</span><span>E4</span></div><div class="race__row"><span>12</span><span>E5</span></div>' +
+      '<div class="race__row race__row--slot"><span>12</span><span>E7</span></div><div class="race__index">UNIQUE INDEX<span class="race__hit">UNIQUE INDEX</span></div></div>' +
+      pill('a', '201') + pill('b', '409') +
+      '</div></div></div>';
+  }
+  // Màn quá thấp (điện thoại xoay ngang) hoặc người dùng tắt chuyển động: giữ hình tĩnh
+  function raceCanRun() { return !reduce && innerHeight >= 540; }
 
   function viewAbout() {
     var lvl = { primary: 3, secondary: 2, learning: 1 };
@@ -589,9 +614,104 @@
     parallaxEls = $$('[data-parallax]', root);
     // GitHub
     if (state.route.name === 'stack') loadGithub().then(fillGithub);
+    // Hình minh hoạ đặt trùng ghế
+    $$('[data-race]', root).forEach(seatRace);
     // Clock in content
     tickClock();
     // Before reveal: hidden state is CSS-driven; on non-boot direct loads, reveal immediately
+  }
+
+  // GSAP chỉ tải khi mở trang có hình minh hoạ
+  var gsapReady = null;
+  function loadGsap() {
+    return gsapReady || (gsapReady = new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = 'assets/js/vendor/gsap.min.js'; s.onload = function () { ok(window.gsap); };
+      s.onerror = function () { gsapReady = null; fail(); };
+      document.head.appendChild(s);
+    }));
+  }
+  function seatRace(root) {
+    var stage = $('.race__stage', root), steps = $$('.race__steps li', root), gsap, tl, alive = true, width = innerWidth;
+    function el(s) { return $(s, stage); }
+    // Tâm của phần tử theo toạ độ của khung hình; k lệch theo cạnh vào (0 = mép vào, .5 = tâm)
+    function at(node, edge) {
+      var s = stage.getBoundingClientRect(), r = node.getBoundingClientRect(), down = innerWidth < 900;
+      return { x: r.left - s.left + (edge && !down ? -4 : r.width / 2), y: r.top - s.top + (edge && down ? -4 : r.height / 2) };
+    }
+    function build() {
+      var a = el('.race__pill--a'), b = el('.race__pill--b'), checks = $$('.race__check', stage), down = innerWidth < 900;
+      var seat = [at(el('.race__card--a .race__e7')), at(el('.race__card--b .race__e7'))];
+      var wire = [at(el('.race__wire--a1')), at(el('.race__wire--b1'))], wire2 = [at(el('.race__wire--a2')), at(el('.race__wire--b2'))];
+      var port = checks.map(function (c) { return at(c); }), slot = at(el('.race__row--slot')), wall = at(el('.race__db'), true);
+      var resp = [at(el('.race__card--a .race__resp')), at(el('.race__card--b .race__resp'))];
+      var hit = down ? { x: wire2[1].x, y: wall.y } : { x: wall.x, y: wire2[1].y };
+      var back = down ? { x: hit.x, y: hit.y - 16 } : { x: hit.x - 34, y: hit.y };
+      var tl = gsap.timeline({ paused: true, defaults: { ease: 'power1.inOut' }, onUpdate: mark });
+      [a, b].forEach(function (p, i) {
+        tl.set(p, { xPercent: -50, yPercent: -50, x: seat[i].x, y: seat[i].y, scale: 0, opacity: 1 }, 0)
+          .to(p, { scale: 1, duration: .4, ease: 'back.out(2)' }, .3)
+          .to(p, { x: wire[i].x, y: wire[i].y, duration: .6, ease: 'power1.in' }, 1)
+          .to(p, { x: wire2[i].x, y: wire2[i].y, duration: .7, ease: 'none' }, 3.1)
+          .fromTo(checks[i], { opacity: 0 }, { opacity: 1, duration: .25 }, 2.1)
+          .to(p, { x: port[i].x, y: port[i].y, duration: .45, ease: 'power1.out' }, 1.6)
+          .to(p, { opacity: 0, duration: .15 }, 2.05).to(p, { opacity: 1, duration: .15 }, 3.1);
+      });
+      // A ghi được dòng E7
+      tl.to(a, { x: slot.x, y: slot.y, duration: .5, ease: 'power2.out' }, 3.8)
+        .fromTo(el('.race__row--slot'), { opacity: 0 }, { opacity: 1, duration: .2 }, 4.2)
+        .to(a, { opacity: 0, duration: .2 }, 4.25)
+        // B chạm unique index và bật lại
+        .to(b, { x: hit.x, y: hit.y, duration: .45, ease: 'power2.in' }, 4.15)
+        .fromTo(el('.race__hit'), { opacity: 0 }, { opacity: 1, duration: .06 }, 4.6)
+        .to(el('.race__hit'), { opacity: 0, duration: .5 }, 5.3)
+        .to(b, { x: back.x, y: back.y, duration: .5, ease: 'power3.out' }, 4.6)
+        .fromTo($$('.race__pill-end', stage), { opacity: 0 }, { opacity: 1, duration: .1 }, 4.62)
+        .to(a, { opacity: 1, duration: .2 }, 5.3);
+      [a, b].forEach(function (p, i) {
+        var card = el(i ? '.race__card--b' : '.race__card--a');
+        tl.to(p, { x: wire2[i].x, y: wire2[i].y, duration: .4, ease: 'power1.in' }, 5.4)
+          .to(p, { x: wire[i].x, y: wire[i].y, duration: .7, ease: 'none' }, 5.8)
+          .to(p, { x: resp[i].x, y: resp[i].y, duration: .45, ease: 'power2.out' }, 6.5)
+          .to(p, { opacity: 0, duration: .15 }, 6.9)
+          .fromTo($('.race__resp', card), { opacity: 0 }, { opacity: 1, duration: .2 }, 6.85)
+          .fromTo($('.race__e7-end', card), { opacity: 0 }, { opacity: 1, duration: .2 }, 6.85);
+      });
+      return tl.to({}, { duration: .8 }, 7.1);
+    }
+    function mark() {
+      var s = tl ? tl.time() : 0, i = s >= 5.3 ? 3 : s >= 3.1 ? 2 : s >= 1.5 ? 1 : 0;
+      steps.forEach(function (li, n) { li.classList.toggle('is-on', n === i); });
+    }
+    function progress() {
+      var r = root.getBoundingClientRect();
+      return clamp(-r.top / (r.height - innerHeight), 0, 1);
+    }
+    function onScroll() { if (tl) gsap.to(tl, { progress: progress(), duration: .45, ease: 'power2.out', overwrite: true }); }
+    function stop() {
+      if (!tl) return;
+      gsap.killTweensOf(tl); tl.kill(); tl = null;
+      gsap.set($$('*', stage), { clearProps: 'transform,translate,rotate,scale,opacity' });
+    }
+    function start() {
+      stop();
+      root.classList.toggle('race--live', raceCanRun());
+      if (!raceCanRun()) return;
+      tl = build(); tl.progress(progress()); mark();
+    }
+    // Thanh địa chỉ trên điện thoại chỉ đổi chiều cao: không dựng lại
+    function onResize() {
+      if (!gsap || (innerWidth === width && raceCanRun() === !!tl)) return;
+      width = innerWidth; start();
+    }
+    mark();
+    if (!raceCanRun()) return;
+    viewCleanups.push(function () { alive = false; stop(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); });
+    Promise.all([loadGsap(), document.fonts ? document.fonts.ready : 0]).then(function (res) {
+      if (!alive) return;
+      gsap = res[0]; start();
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
+    }).catch(function () { root.classList.remove('race--live'); });
   }
 
   function revealPage() {

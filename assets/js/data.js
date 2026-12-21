@@ -92,6 +92,20 @@ window.PORTFOLIO = {
         { vi: 'Logic nghiệp vụ nằm trong service riêng, endpoint chỉ đổi kết quả thành mã HTTP; lỗi trả về theo chuẩn ProblemDetails.', en: 'Business rules live in services; endpoints only map results to HTTP codes; errors follow ProblemDetails.' },
         { vi: 'Test tích hợp bằng xUnit và WebApplicationFactory trên SQLite thật, chạy lại trên GitHub Actions mỗi lần push.', en: 'Integration tests with xUnit and WebApplicationFactory on a real SQLite database, re-run on GitHub Actions on every push.' }
       ],
+      // Hình minh hoạ chạy theo cuộn trang (seatRace trong app.js). Xoá khối này để ẩn.
+      race: {
+        label: { vi: 'Hai người, một ghế', en: 'Two people, one seat' },
+        customer: { vi: 'Khách', en: 'Customer' },
+        free: { vi: 'E7 trống', en: 'E7 is free' },
+        ok: { vi: 'Đã giữ ghế E7', en: 'Seat E7 is yours' },
+        taken: { vi: 'E7 đã có người đặt', en: 'E7 is already taken' },
+        steps: [
+          { k: { vi: 'Cùng chọn ghế E7', en: 'Both pick seat E7' }, v: { vi: 'Hai khách gửi POST /api/bookings cho cùng một ghế, cùng suất chiếu, cùng lúc.', en: 'Two customers send POST /api/bookings for the same seat and showtime at the same moment.' } },
+          { k: { vi: 'Cả hai đều thấy ghế trống', en: 'Both see a free seat' }, v: { vi: 'API kiểm tra trước khi ghi. Lúc này chưa ai ghi xong, nên cả hai request đều qua.', en: 'The API checks before writing. Neither request has been saved yet, so both pass.' } },
+          { k: { vi: 'Cơ sở dữ liệu chỉ nhận một', en: 'The database accepts one' }, v: { vi: 'Cả hai cùng ghi vào bảng BookedSeats. Unique index giữ dòng đến trước và từ chối dòng thứ hai.', en: 'Both write to BookedSeats. The unique index keeps the first row and rejects the second.' } },
+          { k: { vi: 'Một vé được bán', en: 'One ticket is sold' }, v: { vi: 'Khách A nhận 201 Created. Khách B nhận 409 Conflict và được báo ghế đã có người đặt.', en: 'Customer A gets 201 Created. Customer B gets 409 Conflict and is told the seat is taken.' } }
+        ]
+      },
       results: [
         { value: '13', label: { vi: 'test tích hợp', en: 'integration tests' } },
         { value: '1/10', label: { vi: 'request đặt cùng một ghế thành công', en: 'concurrent requests for one seat succeed' } }

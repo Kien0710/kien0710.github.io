@@ -15,6 +15,8 @@
   --acc: #3dff8a;
   --acc-ink: #04140a;
   --rec: #ff4d2e;
+  --bad: #ff8a73;
+  --bad-ink: #1c0600;
   --invert-bg: #ededed;
   --invert-fg: #0b0b0c;
 
@@ -45,6 +47,8 @@
   --line-2: rgba(15, 45, 30, .24);
   --acc: #066a3b;
   --acc-ink: #ffffff;
+  --bad: #b3260e;
+  --bad-ink: #ffffff;
   --invert-bg: #0f1513;
   --invert-fg: #fbfcfa;
   color-scheme: light;
@@ -580,3 +584,70 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-2)
 /* Ảnh chân dung trang Giới thiệu */
 .portrait { display: block; width: 168px; height: 168px; object-fit: cover; border-radius: 4px; margin-bottom: 20px; filter: grayscale(.15); }
 @media (max-width: 700px) { .portrait { width: 120px; height: 120px; } }
+
+/* ===== Hình minh hoạ: hai request đặt cùng một ghế (trang CineBook) ===== */
+.race { border-top: 1px solid var(--line); }
+.race__pin { padding: 56px 0; row-gap: 28px; align-items: center; }
+.race__text { grid-column: 1 / span 4; }
+.race__steps { padding: 24px 24px 0 0; display: grid; gap: 22px; list-style: none; }
+.race__steps b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: var(--fg); }
+.race__steps span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--fg-2); }
+.race__stage { grid-column: 5 / -1; position: relative; display: grid; grid-template-columns: 184px minmax(32px, 1fr) 168px minmax(32px, 1fr) 208px; grid-template-rows: 1fr 1fr; row-gap: 24px; min-height: min(46vh, 400px); align-items: center; font-size: 13px; line-height: 1.35; }
+.race__card, .race__api, .race__db { background: var(--bg); border: 1px solid var(--line-2); border-radius: 4px; }
+.race__card { grid-column: 1; padding: 16px; display: grid; gap: 12px; }
+.race__who { font-size: 15px; font-weight: 500; }
+.race__seats { display: flex; gap: 5px; font: 500 12px/1 var(--mono); }
+.race__seats > i { position: relative; width: 28px; height: 28px; display: grid; place-items: center; font-style: normal; border: 1px solid var(--line-2); border-radius: 4px 4px 7px 7px; color: var(--mute); }
+.race__seats > .is-taken { background: var(--bg-3); border-color: transparent; }
+.race__seats > .race__e7 { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.race__e7-end { position: absolute; inset: -1px; display: grid; place-items: center; font-style: normal; border-radius: inherit; background: var(--acc); color: var(--acc-ink); }
+.race__card--b .race__e7-end { background: var(--bad); color: var(--bad-ink); }
+.race__resp b { display: block; font: 500 14px/1.4 var(--mono); color: var(--acc); }
+.race__card--b .race__resp b { color: var(--bad); }
+.race__resp span { color: var(--fg-2); }
+.race__wire { height: 1px; background: var(--line-2); }
+.race__wire--a1, .race__wire--b1 { grid-column: 2; } .race__wire--a2, .race__wire--b2 { grid-column: 4; }
+.race__wire--a1, .race__wire--a2, .race__card--a { grid-row: 1; } .race__wire--b1, .race__wire--b2, .race__card--b { grid-row: 2; }
+.race__api { grid-column: 3; grid-row: 1 / -1; align-self: stretch; position: relative; display: grid; grid-template-rows: 1fr 1fr; row-gap: 24px; place-items: center; }
+.race__api > b { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 15px; font-weight: 500; }
+.race__check { font: 500 13px/1 var(--mono); padding: 8px 10px; border-radius: 3px; background: var(--bg-3); color: var(--fg); }
+.race__db { grid-column: 5; grid-row: 1 / -1; align-self: stretch; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+.race__db > b { font: 500 15px/1.3 var(--mono); margin-bottom: 12px; }
+.race__cols, .race__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; padding: 8px 6px; font: 400 13px/1.2 var(--mono); border-top: 1px solid var(--line); }
+.race__cols { font-size: 11px; color: var(--mute); border-top: 0; padding-top: 0; }
+.race__row--slot { background: var(--acc); color: var(--acc-ink); border-color: transparent; font-weight: 500; }
+.race__index { margin-top: 10px; padding: 7px 6px; border-radius: 3px; text-align: center; font: 500 11px/1.2 var(--mono); position: relative; border: 1px solid var(--line-2); color: var(--fg-2); }
+.race__hit { position: absolute; inset: -1px; display: grid; place-items: center; border-radius: inherit; background: var(--bad); color: var(--bad-ink); opacity: 0; }
+.race__pill { position: absolute; left: 0; top: 0; z-index: 2; width: 48px; height: 28px; border-radius: 99px; background: var(--fg); color: var(--bg); font: 500 13px/28px var(--mono); text-align: center; opacity: 0; will-change: transform; }
+.race__pill-end { position: absolute; inset: 0; border-radius: inherit; background: var(--acc); color: var(--acc-ink); }
+.race__pill--b .race__pill-end { background: var(--bad); color: var(--bad-ink); }
+
+/* Có chuyển động: khung đứng yên trong lúc cuộn qua chiều cao của .race */
+.race--live { height: 380vh; height: 380svh; }
+.race--live .race__pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--header-h) + 16px) 0 32px; }
+.race--live .race__steps li { transition: opacity var(--t-ui) var(--ease-out); }
+.race--live .race__steps li b, .race--live .race__steps li span { transition: color var(--t-ui) var(--ease-out); }
+.race--live .race__steps li:not(.is-on) b, .race--live .race__steps li:not(.is-on) span { color: var(--mute); }
+
+@media (max-width: 899px) {
+  .race__text, .race__stage { grid-column: 1 / -1; }
+  .race__steps { padding: 16px 0 0; }
+  .race__stage { grid-template-columns: 1fr 1fr; grid-template-rows: auto 28px auto 28px auto; gap: 0 12px; min-height: 0; }
+  .race__card { grid-row: 1; grid-column: 1; padding: 10px 12px; gap: 8px; align-self: stretch; }
+  .race__card--b { grid-column: 2; }
+  .race__resp span { font-size: 12px; }
+  .race__wire { width: 1px; height: 100%; justify-self: center; }
+  .race__wire--a1, .race__wire--a2 { grid-column: 1; } .race__wire--b1, .race__wire--b2 { grid-column: 2; }
+  .race__wire--a1, .race__wire--b1 { grid-row: 2; } .race__wire--a2, .race__wire--b2 { grid-row: 4; }
+  .race__api { grid-column: 1 / -1; grid-row: 3; grid-template: auto auto / 1fr 1fr; gap: 6px 12px; padding: 10px 0; }
+  .race__api > b { position: static; transform: none; grid-column: 1 / -1; }
+  .race__db { grid-column: 1 / -1; grid-row: 5; padding: 10px 12px; }
+  .race__db > b { margin-bottom: 6px; }
+  .race__cols, .race__row { padding: 5px 6px; }
+  .race__index { margin-top: 6px; padding: 5px; }
+  .race--live .race__pin { align-content: center; row-gap: 12px; padding-bottom: 12px; }
+  .race--live .race__steps { grid-template-columns: 1fr; padding-top: 10px; }
+  .race--live .race__steps li { grid-area: 1 / 1; opacity: 0; }
+  .race--live .race__steps li.is-on { opacity: 1; }
+}
+@media print { .race--live, .race--live .race__pin { height: auto; position: static; } }
